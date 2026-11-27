@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 'DM Sans',
 h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0}
 h1{font-size:clamp(1.6rem,4vw,2.2rem)} h2{font-size:1.25rem;margin:32px 0 12px} h3{font-size:1.05rem}
 p{margin:0} a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto}
+.wrap{max-width:1120px;margin:0 auto}
 .demo{background:var(--soft);color:var(--muted);font-size:.82rem;text-align:center;padding:8px 12px}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
 header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.2rem 'Bricolage Grotesque',system-ui,sans-serif;color:var(--brand);margin-right:auto}
@@ -40,7 +40,7 @@ textarea{min-height:90px;resize:vertical}
 .stat span{color:var(--muted);font-size:.88rem}
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
-th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 tr:last-child td{border-bottom:0}
 th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 td.n,th.n{text-align:right}
@@ -251,21 +251,20 @@ const opbr = x => x.huur+x.service+x.energie+x.overig;
 const datum = d => d.split('-').reverse().join('-');
 function toonEigenaar(d){
   kop(d.bv);
-  const gs = d.gebouwen.map((g,i)=>{const k=sum(Object.values(g.kosten)); return {...g,i,o:opbr(g),k,r:opbr(g)-k,open:sum(g.units.map(u=>u.open))}});
-  const tot = {o:sum(gs.map(g=>g.o)), k:sum(gs.map(g=>g.k)), open:sum(d.open.map(f=>f.bedrag)), laat:sum(d.open.filter(f=>f.telaat).map(f=>f.bedrag))};
+  const gs = d.gebouwen.map((g,i)=>{const k=sum(Object.values(g.kosten)); return {...g,i,o:opbr(g),k,r:opbr(g)-k,open:sum(g.units.map(u=>u.open)),verv:sum(g.units.map(u=>u.vervallen)),bet:sum(g.units.map(u=>u.betaald))}});
+  const tot = {o:sum(gs.map(g=>g.o)), k:sum(gs.map(g=>g.k)), open:sum(gs.map(g=>g.open)), verv:sum(gs.map(g=>g.verv)), bet:sum(gs.map(g=>g.bet))};
+  const bedrag = v => Math.abs(v)>0.004 ? euro(v) : '';
   const rijen = gs.map(g=>{
     const knop = (g.units.length||g.k) ? `<button class="fold" aria-expanded="false" data-fold="${g.i}">${esc(g.naam)}</button>` : esc(g.naam);
-    const units = g.units.map(u=>`<tr class="sub" data-sub="${g.i}" hidden><td>${esc(u.naam)}<br><span class="note">${esc(u.huurder||'')}${u.maandhuur?' · huur '+euro(u.maandhuur)+' p/m':''}</span></td><td class="n">${geld(opbr(u))}</td><td class="n"></td><td class="n">${u.open?euro(u.open):''}</td><td class="n"></td></tr>`).join('');
-    const kosten = Object.entries(g.kosten).map(([n,v])=>`<tr class="sub" data-sub="${g.i}" hidden><td>Kosten: ${esc(n)}</td><td></td><td class="n">${geld(v)}</td><td></td><td></td></tr>`).join('');
-    return `<tr><td>${knop}</td><td class="n">${geld(g.o)}</td><td class="n">${geld(g.k)}</td><td class="n">${g.open?euro(g.open):''}</td><td class="n">${geld(g.r)}</td></tr>${units}${kosten}`;
+    const units = g.units.map(u=>`<tr class="sub" data-sub="${g.i}" hidden><td>${esc(u.naam)}<br><span class="note">${esc(u.huurder||'')}${u.maandhuur?' · huur '+euro(u.maandhuur)+' p/m':''}</span></td><td class="n">${geld(opbr(u))}</td><td></td><td class="n">${bedrag(u.open)}</td><td class="n">${bedrag(u.vervallen)}</td><td class="n">${bedrag(u.betaald)}</td><td></td></tr>`).join('');
+    const kosten = Object.entries(g.kosten).map(([n,v])=>`<tr class="sub" data-sub="${g.i}" hidden><td>Kosten: ${esc(n)}</td><td></td><td class="n">${geld(v)}</td><td></td><td></td><td></td><td></td></tr>`).join('');
+    return `<tr><td>${knop}</td><td class="n">${geld(g.o)}</td><td class="n">${geld(g.k)}</td><td class="n">${bedrag(g.open)}</td><td class="n${g.verv>0.004?' neg':''}">${bedrag(g.verv)}</td><td class="n">${bedrag(g.bet)}</td><td class="n">${geld(g.r)}</td></tr>${units}${kosten}`;
   }).join('');
-  const open = d.open.map(f=>[esc(f.huurder), esc(f.gebouw)+'<br><span class="note">'+esc(f.unit)+'</span>', esc(f.factuur||''), datum(f.vervalt), euro(f.bedrag), f.telaat?'<span class="tag warn">Te laat</span>':'<span class="tag">Nog niet vervallen</span>']);
   app.innerHTML = `<h1>${esc(d.bv)}</h1><p class="note">Stand ${datum(d.stand)}. Opbrengsten en kosten 2026 tot en met deze maand, exclusief btw, zoals geboekt.</p>
-    ${stats([[geld(tot.o-tot.k),'Resultaat'],[euro(tot.o),'Opbrengsten'],[euro(tot.k),'Kosten'],[euro(tot.open),'Openstaand incl. btw'],[euro(tot.laat),'Waarvan te laat']])}
-    <h2>Resultaat per gebouw</h2><p class="note" style="margin-bottom:10px">Klik op een gebouw om de units en de kosten te zien. Kosten worden per gebouw geboekt, niet per unit.</p>
-    <div class="scroll"><table><thead><tr><th>Gebouw en units</th><th class="n">Opbrengsten</th><th class="n">Kosten</th><th class="n">Openstaand</th><th class="n">Resultaat</th></tr></thead>
-    <tbody>${rijen}<tr class="tot"><td>Totaal</td><td class="n">${geld(tot.o)}</td><td class="n">${geld(tot.k)}</td><td class="n">${euro(tot.open)}</td><td class="n">${geld(tot.o-tot.k)}</td></tr></tbody></table></div>
-    <h2>Openstaande huurfacturen (${d.open.length})</h2>${table(['Huurder','Object','Factuur','Vervalt','Bedrag','Status'], open, [4])}`;
+    ${stats([[geld(tot.o-tot.k),'Resultaat'],[euro(tot.o),'Opbrengsten'],[euro(tot.k),'Kosten'],[euro(tot.open),'Openstaand incl. btw'],[euro(tot.verv),'Waarvan vervallen']])}
+    <h2>Resultaat per gebouw</h2><p class="note" style="margin-bottom:10px">Klik op een gebouw om de units en de kosten te zien. Openstaand, vervallen en betaald zijn incl. btw; vervallen is het deel van openstaand waarvan de betaaltermijn voorbij is. Kosten worden per gebouw geboekt, niet per unit.</p>
+    <div class="scroll"><table><thead><tr><th>Gebouw en units</th><th class="n">Opbrengsten</th><th class="n">Kosten</th><th class="n">Openstaand</th><th class="n">Vervallen</th><th class="n">Betaald</th><th class="n">Resultaat</th></tr></thead>
+    <tbody>${rijen}<tr class="tot"><td>Totaal</td><td class="n">${geld(tot.o)}</td><td class="n">${geld(tot.k)}</td><td class="n">${euro(tot.open)}</td><td class="n">${euro(tot.verv)}</td><td class="n">${euro(tot.bet)}</td><td class="n">${geld(tot.o-tot.k)}</td></tr></tbody></table></div>`;
   app.querySelectorAll('[data-fold]').forEach(b=>b.onclick=()=>{
     const aan = b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded', aan);
     app.querySelectorAll(`[data-sub="${b.dataset.fold}"]`).forEach(r=>r.hidden=!aan);
