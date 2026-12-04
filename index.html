@@ -7,384 +7,101 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Vastgoedbeheer en VvE-beheer voor eigenaren. Eén vaste prijs per module, geen losse fees.">
+<meta name="description" content="Huur je of ben je lid van een VvE? Meld wat er kapot is en wij pakken het op. Vastgoedbeheer en VvE-beheer uit Almere.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PandPartners">
 <meta property="og:title" content="PandPartners, goed voor vastgoed">
-<meta property="og:description" content="Vastgoedbeheer en VvE-beheer voor eigenaren. Eén vaste prijs per module, geen losse fees.">
+<meta property="og:description" content="Huur je of ben je lid van een VvE? Meld wat er kapot is en wij pakken het op. Vastgoedbeheer en VvE-beheer uit Almere.">
 <meta property="og:url" content="https://pandpartners.nl/">
 <meta property="og:image" content="https://pandpartners.nl/deelafbeelding.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <title>PandPartners, goed voor vastgoed</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Syncopate:wght@400;700&display=swap">
-<style>
-/* Opzet: zwart, wit en donker taupe, trapgevel uit het logo. */
-:root{
-  --bg:#FAF8F6; --surface:#FFFFFF; --fg:#141414; --muted:#5E564F; --line:#E5DED6;
-  --brand:#141414; --brand-ink:#FFFFFF; --soft:#F1ECE6; --accent:#8C7A6A; --accent-ink:#FFFFFF; --taupe:#8C7A6A; --taupe-ink:#6F5F51;
-  --ok:#2F6B4F; --warn:#8E3B2A;
-  --font-display:'Fraunces',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#141414; --surface:#1D1C1B; --fg:#F4F1EE; --muted:#B3A89D; --line:#35302B;
-  --brand:#F4F1EE; --brand-ink:#141414; --soft:#26231F; --accent:#B09C8A; --accent-ink:#141414; --taupe:#A8957F; --taupe-ink:#C4B2A0; --ok:#6FBF98; --warn:#F2A07C; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#141414; --surface:#1D1C1B; --fg:#F4F1EE; --muted:#B3A89D; --line:#35302B;
-  --brand:#F4F1EE; --brand-ink:#141414; --soft:#26231F; --accent:#B09C8A; --accent-ink:#141414; --taupe:#A8957F; --taupe-ink:#C4B2A0; --ok:#6FBF98; --warn:#F2A07C; color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:16px; line-height:1.6;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
-}
-h1,h2,h3{font-family:var(--font-display); line-height:1.12; margin:0; text-wrap:balance; letter-spacing:-0.01em}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1120px; margin:0 auto}
-.eyebrow{font-size:.78rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
-:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:4px}
-
-.demo{background:var(--soft); color:var(--muted); font-size:.82rem; text-align:center; padding:8px 0}
-
-header.top{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line)}
-body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
-.nav{display:flex; align-items:center; gap:24px; padding-block:14px; flex-wrap:wrap}
-.logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--font-display); font-weight:800; font-size:1.35rem; letter-spacing:-0.02em; color:var(--brand)}
-.logo svg.brandlogo{height:34px; width:auto; flex:none}
-.nav ul{display:flex; gap:22px; list-style:none; margin:0 0 0 auto; padding:0; flex-wrap:wrap}
-.nav ul a{text-decoration:none; font-size:.95rem; font-weight:500; color:var(--muted)}
-.nav ul a:hover{color:var(--fg)}
-.btn{display:inline-block; font:600 .95rem var(--font-body); padding:11px 20px; border-radius:8px; text-decoration:none; border:1px solid transparent; cursor:pointer}
-.btn-primary{background:var(--brand); color:var(--brand-ink)}
-.btn-primary:hover{filter:brightness(1.08)}
-.btn-ghost{border-color:var(--line); color:var(--fg); background:transparent}
-.btn-ghost:hover{border-color:var(--brand)}
-
-.hero{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:48px; align-items:center; padding-block:64px 72px}
-.hero h1{font-size:clamp(2.1rem,5vw,3.5rem); font-weight:800; margin:14px 0 18px}
-.hero .lead{font-size:1.12rem; color:var(--muted); max-width:52ch}
-.cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
-.facade{width:100%; height:auto; display:block; border-radius:14px; background:var(--soft)}
-.facade .w{fill:var(--surface); stroke:var(--line); stroke-width:1.5}
-.facade .lit{fill:var(--taupe)}
-.facade .wall{fill:var(--brand)}
-.facade .door{fill:var(--bg)}
-
-section{padding-block:64px}
-.band{background:var(--surface); border-block:1px solid var(--line)}
-.section-head{max-width:62ch; margin-bottom:36px}
-.section-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem); font-weight:800; margin-top:10px}
-.section-head p{margin-top:12px; color:var(--muted)}
-
-.services{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
-.svc{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:32px}
-.band .svc{background:var(--bg)}
-.svc h3{font-size:1.5rem; font-weight:800; margin-bottom:10px}
-.svc > p{color:var(--muted)}
-.svc ul{list-style:none; padding:0; margin:20px 0 0; display:grid; gap:10px}
-.svc li{display:flex; gap:12px; align-items:flex-start}
-.svc li::before{content:""; flex:none; width:8px; height:8px; margin-top:.62em; border-radius:2px; background:var(--accent)}
-
-.who{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface)}
-.who div{padding:26px; border-right:1px solid var(--line)}
-.who div:last-child{border-right:0}
-.who h3{font-size:1.05rem; font-weight:700; margin-bottom:8px}
-.who p{color:var(--muted); font-size:.95rem}
-
-.steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; list-style:none; margin:0; padding:0; counter-reset:s}
-.steps li{counter-increment:s; border-top:3px solid var(--brand); padding-top:16px}
-.steps li::before{content:"Stap " counter(s); display:block; font-size:.78rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
-.steps h3{font-size:1.1rem; font-weight:700; margin-bottom:6px}
-.steps p{color:var(--muted); font-size:.95rem}
-
-.report{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:48px; align-items:start}
-form{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px; display:grid; gap:16px}
-.band form{background:var(--bg)}
-label{display:grid; gap:6px; font-size:.88rem; font-weight:600}
-input,select,textarea{font:400 1rem var(--font-body); color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:11px 12px; width:100%}
-.band input,.band select,.band textarea{background:var(--surface)}
-textarea{min-height:110px; resize:vertical}
-.row{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-.note{font-size:.85rem; color:var(--muted)}
-#sent{display:none; background:var(--soft); border-radius:8px; padding:12px 14px; color:var(--ok); font-weight:600; font-size:.92rem}
-#sent.show{display:block}
-
-.portal{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
-.pcard{display:flex; flex-direction:column; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px; text-decoration:none}
-.pcard:hover{border-color:var(--brand)}
-.pcard h3{font-size:1.3rem; font-weight:800}
-.pcard p{color:var(--muted); flex:1}
-.pcard .go{margin-top:10px; font-weight:600; color:var(--brand)}
-.pcard .go::after{content:" \2192"}
-.family{display:flex; gap:20px; align-items:center; flex-wrap:wrap; justify-content:space-between}
-.family p{max-width:60ch; color:var(--muted)}
-.family strong{color:var(--fg)}
-
-footer{border-top:1px solid var(--line); padding-block:40px 48px; color:var(--muted); font-size:.9rem}
-.cols{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px}
-footer h3{font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; color:var(--fg)}
-footer ul{list-style:none; margin:0; padding:0; display:grid; gap:6px}
-footer .legal{margin-top:32px; padding-top:20px; border-top:1px solid var(--line); font-size:.82rem}
-
-@media (max-width:860px){
-  .hero,.report{grid-template-columns:minmax(0,1fr); gap:32px}
-  .hero{padding-block:40px 48px}
-  .services,.portal{grid-template-columns:minmax(0,1fr)}
-  .who{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .who div:nth-child(2){border-right:0}
-  .who div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cols{grid-template-columns:minmax(0,1fr)}
-  .nav ul{margin-left:0; width:100%; order:3; gap:16px}
-  .nav>.btn{margin-left:auto; padding:8px 14px}
-  section{padding-block:48px}
-}
-@media (max-width:520px){
-  .who{grid-template-columns:minmax(0,1fr)}
-  .who div{border-right:0; border-bottom:1px solid var(--line)}
-  .who div:last-child{border-bottom:0}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .row{grid-template-columns:minmax(0,1fr)}
-  .svc{padding:24px}
-}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-
-.chain{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr) auto minmax(0,1fr); gap:14px; align-items:stretch}
-.chain > div{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px}
-.chain > div.mid{background:var(--brand); color:var(--brand-ink); border-color:var(--brand)}
-.chain h3{font-size:1.25rem; font-weight:800; margin-bottom:8px}
-.chain p{font-size:.95rem}
-.chain > span{align-self:center; font-size:1.8rem; color:var(--accent); font-weight:700}
-.chain > span::before{content:"\2194"}
-.trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
-.trio > div{border-top:3px solid var(--accent); padding-top:16px}
-.trio h3{font-size:1.15rem; font-weight:700; margin-bottom:6px}
-.trio p{color:var(--muted)}
-.portal{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:860px){
-  .chain,.trio,.portal{grid-template-columns:minmax(0,1fr)}
-  .chain > span{justify-self:center}
-  .chain > span::before{content:"\2195"}
-}
-
-/* Tijdelijke huisstijl, 4 december 2026 */
-h1,h2,h3,.chain h3,.svc h3{font-family:'Fraunces',Georgia,serif; font-weight:400; letter-spacing:0}
-.eyebrow,.steps li::before,footer h3{font-family:'Syncopate',Arial,sans-serif; font-size:.66rem; font-weight:700; letter-spacing:.14em; color:var(--taupe-ink)}
-.logo,header .brand{display:flex; align-items:center; gap:14px; text-decoration:none; font-family:'Syncopate',Arial,sans-serif; font-weight:400; font-size:.92rem; letter-spacing:.26em; color:var(--fg)}
-.brandmark{height:50px; width:auto; flex:none}
-.btn,button,input,select,textarea{border-radius:2px}
-.svc,.card,.chain > div,.pcard,form,.who,.facade,.scroll{border-radius:3px}
-@media (max-width:520px){.logo,header .brand{font-size:.72rem; letter-spacing:.2em; gap:10px} .brandmark{height:42px}}
-
-/* Leesbaarheid: grotere letters en een groter logo */
-html{font-size:18px}
-body{font-size:1rem; line-height:1.65; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
-.wrap{max-width:1200px}
-.nav ul a{font-size:1rem; color:var(--fg)}
-.btn{font-size:1rem}
-.eyebrow,.steps li::before,footer h3{font-size:.74rem; letter-spacing:.12em}
-.logo{font-size:1.05rem; gap:16px}
-.brandmark{height:68px; shape-rendering:geometricPrecision}
-.hero .lead{font-size:1.2rem}
-.chain p,.who p,.steps p,.note{font-size:1rem}
-.demo,footer .legal{font-size:.84rem}
-footer{font-size:.95rem}
-@media (max-width:860px){html{font-size:17px}}
-@media (max-width:520px){.logo{font-size:.78rem; gap:10px} .brandmark{height:52px}}
-@media (max-width:520px){.logo{font-size:.68rem; letter-spacing:.18em; gap:8px} .brandmark{height:48px} .nav{gap:12px} .nav>.btn{padding:8px 11px; font-size:.86rem} .nav ul{gap:14px} .nav ul a{font-size:.88rem}}
-
-/* Lagere kopbalk op de telefoon */
-html{scroll-padding-top:112px}
-@media (max-width:860px){html{scroll-padding-top:104px} .nav{padding-block:8px; gap:4px 12px} .logo .brandmark{height:38px} .nav ul{flex-wrap:nowrap; justify-content:space-between; gap:8px} .nav ul a{font-size:.82rem; white-space:nowrap; line-height:1.5} .nav>.btn{padding:6px 11px; font-size:.84rem}}
-footer .legal a{color:inherit}
-.svc h3 a{text-decoration:none} .svc h3 a:hover{text-decoration:underline}
-
-/* Portaalvoorbeeld en team */
-.mock{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:24px; max-width:900px}
-.mockstats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:18px}
-.mockstats div{background:var(--soft); border-radius:3px; padding:12px 14px; display:grid}
-.mockstats b{font-family:'Fraunces',Georgia,serif; font-weight:400; font-size:1.35rem; white-space:nowrap}
-.mockstats span,.mock figcaption{font-size:.84rem; color:var(--muted)}
-.mock table{width:100%; border-collapse:collapse; font-size:.92rem}
-.mock th,.mock td{padding:10px 6px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap}
-.mock th:first-child,.mock td:first-child{text-align:left}
-.mock figcaption{margin-top:12px}
-.team{display:grid; grid-template-columns:repeat(2,minmax(0,300px)); gap:32px}
-.team figure{margin:0}
-.team img{width:100%; height:auto; display:block; border-radius:3px}
-.team h3{font-size:1.25rem; margin:14px 0 6px}
-.team p{color:var(--muted)}
-.vast{margin-top:20px; background:var(--soft); border-radius:3px; padding:16px 20px; max-width:62ch}
-@media (max-width:520px){.mock{padding:14px} .mock .breed{display:none} .mockstats{gap:6px} .mockstats div{padding:8px} .mockstats b{font-size:1rem} .team{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px} .team h3{font-size:1rem} .team p{font-size:.86rem}}
-</style>
-
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="PandPartners, naar boven"><svg xmlns='http://www.w3.org/2000/svg' viewBox='54 9 92 116' class='brandmark' aria-hidden='true'><g transform='translate(0 8)'><rect x='86' y='2.8' width='28' height='2.4' fill='var(--fg)'/><rect x='88.5' y='7.2' width='23' height='1.6' fill='var(--fg)'/><polyline points='57.5,50 57.5,37.5 74,37.5 74,25 89.5,25 89.5,12.4 110.5,12.4 110.5,25 126,25 126,37.5 142.5,37.5 142.5,50' fill='none' stroke='var(--fg)' stroke-width='3.2'/></g><g transform='translate(100 88) scale(0.9) translate(-100 -75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/><g transform='rotate(180 100 75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/></g></g></svg><span aria-hidden="true">PANDPARTNERS</span></a>
+    <a class="logo" href="./" aria-label="PandPartners, naar de homepage"><svg xmlns='http://www.w3.org/2000/svg' viewBox='54 9 92 116' class='brandmark' aria-hidden='true'><g transform='translate(0 8)'><rect x='86' y='2.8' width='28' height='2.4' fill='var(--fg)'/><rect x='88.5' y='7.2' width='23' height='1.6' fill='var(--fg)'/><polyline points='57.5,50 57.5,37.5 74,37.5 74,25 89.5,25 89.5,12.4 110.5,12.4 110.5,25 126,25 126,37.5 142.5,37.5 142.5,50' fill='none' stroke='var(--fg)' stroke-width='3.2'/></g><g transform='translate(100 88) scale(0.9) translate(-100 -75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/><g transform='rotate(180 100 75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/></g></g></svg><span aria-hidden="true">PANDPARTNERS</span></a>
     <ul>
-      <li><a href="#huurders">Voor huurders</a></li>
-      <li><a href="#eigenaren">Voor eigenaren</a></li>
+      <li><a href="huurders/">Huurders</a></li>
+      <li><a href="eigenaren/">Eigenaren</a></li>
       <li><a href="aanbod/">Aanbod</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="portaal/">Inloggen</a></li>
     </ul>
-    <a class="btn btn-primary" href="portaal/">Mijn portaal</a>
+    <a class="btn btn-primary" href="melding/">Melding doen</a>
   </div>
 </header>
 
 <main id="top">
-  <div class="wrap hero">
+<div class="wrap held">
     <div>
-      <p class="eyebrow">Vastgoedbeheer en VvE-beheer</p>
-      <h1>Goed voor vastgoed</h1>
-      <p class="lead">Wij beheren woningen, bedrijfsruimten en VvE's voor eigenaren. Eén vaste prijs per module, één aanspreekpunt en huurders die weten waar ze terechtkunnen.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="aanbod/">Bekijk ons aanbod</a>
-        <a class="btn btn-ghost" href="melding/">Melding doen</a>
-      </div>
+      <p class="eyebrow">Voor huurders en VvE-leden</p>
+      <h1>Iets kapot?<br><em>Wij regelen het.</em></h1>
+      <p class="lead">Meld het in een paar minuten, met foto's erbij. Je melding komt direct bij ons binnen en je krijgt een bevestiging.</p>
+      <div class="cta"><a class="btn btn-primary" href="melding/">Melding doen</a><a class="btn btn-ghost" href="huurders/">Hoe het werkt</a></div>
     </div>
-    <svg class="facade" viewBox="0 0 400 440" role="img" aria-label="Twee panden naast elkaar met verlichte ramen">
-      <rect width="400" height="440" fill="var(--soft)"/>
-      <path class="wall" d="M44 400V170H66V146H88V122H110V98H154V122H176V146H198V170H220V400Z"/><path class="wall" d="M108 84h48v6h-48zM114 74h36v4h-36z"/>
-      <path class="lit" d="M180 400V218H202V194H224V170H246V146H290V170H312V194H334V218H356V400Z"/><path class="lit" d="M244 132h48v6h-48zM250 122h36v4h-36z"/>
-      <g>
-        <rect class="w" x="76" y="196" width="40" height="48" rx="4"/><rect class="w" x="136" y="196" width="40" height="48" rx="4"/>
-        <rect class="w" x="76" y="270" width="40" height="48" rx="4"/><rect class="w" x="136" y="270" width="40" height="48" rx="4"/>
-        <rect class="w" x="212" y="240" width="40" height="48" rx="4"/><rect class="w" x="284" y="240" width="40" height="48" rx="4"/>
-        <rect class="w" x="212" y="312" width="40" height="48" rx="4"/>
-        <rect class="door" x="284" y="322" width="40" height="78" rx="4"/>
-        <rect class="door" x="106" y="342" width="40" height="58" rx="4"/>
-      </g>
-      <rect x="24" y="400" width="352" height="6" rx="3" fill="var(--fg)" opacity=".35"/>
-    </svg>
+    <div class="keuze"><h2>Waar gaat het over?</h2><a href="melding/?soort=Lekkage%20of%20vocht"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg></span>Lekkage of vocht</a><a href="melding/?soort=Verwarming%20of%20warm%20water"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2.2-4.5C9.5 11 10.5 12 12 12c0-3-1-5.5 0-9z"/></svg></span>Verwarming of warm water</a><a href="melding/?soort=Elektra%20of%20verlichting"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>Elektra of verlichting</a><a href="melding/?soort=Deur%2C%20slot%20of%20toegang"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-8M17 6l3 3M14 9l2 2"/></svg></span>Deur, slot of toegang</a><a href="melding/?soort=Iets%20anders"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span>Iets anders</a></div>
   </div>
 
-  <section id="eigenaren" class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Voor eigenaren</p>
-        <h2>Verhuren met een gerust hart</h2>
-        <p>Jij bezit het vastgoed, wij nemen het werk uit handen.</p>
-      </div>
-      <div class="trio">
-        <div><h3>Eén vaste prijs per module</h3><p>Geen losse fees per handeling. Alleen een nieuwe huurder (1 maand huur) en begeleiding van grote projecten vanaf € 10.000 rekenen we apart. Werk van uitvoerders betaal je op hun factuur.</p></div>
-        <div><h3>Zelf ook eigenaar</h3><p>Wij horen bij Marbas Groep, dat zelf vastgoed bezit. We weten dus waar jij wakker van ligt.</p></div>
-        <div><h3>Vastgoed in topconditie</h3><p>Onderhoud en keuringen op tijd, zodat je pand zijn waarde houdt en voldoet aan wat je verzekeraar vraagt.</p></div>
-      </div>
-    </div>
-  </section>
+  <section><div class="wrap">
+    <div class="section-head midden"><p class="eyebrow">Zo gaat het</p><h2>Van melding tot opgelost</h2></div>
+    <ol class="stappen">
+      <li><h3>Jij meldt het</h3><p>Online met een paar foto's, of even bellen. Je melding per formulier wordt meteen per mail bevestigd.</p></li>
+      <li><h3>Wij pakken het op</h3><p>Wij bekijken wat er nodig is en zetten de juiste vakman in.</p></li>
+      <li><h3>Jij hoort hoe het staat</h3><p>Je hoort van ons wat er gebeurt en wat er gedaan is.</p></li>
+    </ol>
+  </div></section>
 
-  <section id="overzicht">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Mijn portaal</p>
-        <h2>Zie per gebouw hoe je ervoor staat</h2>
-        <p>Als eigenaar log je in en zie je opbrengsten, kosten, openstaande huur en resultaat, zoals geboekt.</p>
-      </div>
-      <figure class="mock">
-        <div class="mockstats"><div><b>€ 18.240</b><span>Resultaat</span></div><div><b>€ 26.900</b><span>Opbrengsten</span></div><div><b>€ 1.450</b><span>Openstaand</span></div></div>
-        <table>
-          <thead><tr><th>Gebouw</th><th class="breed">Opbrengsten</th><th class="breed">Kosten</th><th>Openstaand</th><th>Resultaat</th></tr></thead>
-          <tbody>
-            <tr><td>Voorbeeldhof</td><td class="breed">€ 12.100</td><td class="breed">€ 3.420</td><td>€ 0</td><td>€ 8.680</td></tr>
-            <tr><td>Voorbeeldpark</td><td class="breed">€ 9.600</td><td class="breed">€ 3.180</td><td>€ 1.450</td><td>€ 6.420</td></tr>
-            <tr><td>Voorbeeldkade</td><td class="breed">€ 5.200</td><td class="breed">€ 2.060</td><td>€ 0</td><td>€ 3.140</td></tr>
-          </tbody>
-        </table>
-        <figcaption>Voorbeeld met verzonnen cijfers.</figcaption>
-      </figure>
-    </div>
-  </section>
+  <section><div class="wrap spoed">
+    <div class="bel"><p class="eyebrow">Kan het niet wachten?</p><h2>Bel ons bij spoed</h2><p>Buiten kantoortijd kies je optie 1.</p><a class="pil" href="tel:+31362070042">036 207 0042</a></div>
+    <div class="gevaar"><h2>Brand, gaslucht of gevaar?</h2><p>Breng jezelf in veiligheid en bel het alarmnummer.</p><a class="pil" href="tel:112">Bel 112</a></div>
+  </div></section>
 
-  <section id="diensten" class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Diensten</p>
-        <h2>Vier modules, los of samen</h2>
-      </div>
-      <div class="services">
-        <article class="svc"><h3><a href="aanbod/#financieel">Financieel beheer</a></h3><p>Je huur komt binnen en je weet waar je staat.</p>
-          <ul><li>Huurnota’s en huurincasso</li><li>Jaarlijkse huurverhoging</li><li>Servicekostenafrekening</li></ul></article>
-        <article class="svc"><h3><a href="aanbod/#operationeel">Operationeel en technisch beheer</a></h3><p>Meldingen worden opgelost en onderhoud is gepland.</p>
-          <ul><li>Meldingen aannemen en opvolgen</li><li>Keuringen en onderhoudscontracten</li><li>Onderhoudsplan en begroting voor meerdere jaren</li></ul></article>
-        <article class="svc"><h3><a href="aanbod/#verhuur">Verhuur</a></h3><p>Van opzegging tot nieuwe huurder.</p>
-          <ul><li>Huurcontracten en opzeggingen</li><li>Oplevering bij vertrek</li><li>Bezichtigingen, screening en welkom</li></ul></article>
-        <article class="svc"><h3><a href="aanbod/#vve">VvE-beheer</a></h3><p>De vereniging draait en voldoet aan wat de wet vraagt.</p>
-          <ul><li>Vergadering met notulen</li><li>Begroting, jaarrekening en bijdragen</li><li>Verzekering en wettelijke verplichtingen</li></ul></article>
-      </div>
-      <p class="cta"><a class="btn btn-primary" href="aanbod/">Bekijk ons aanbod</a> <a class="btn btn-ghost" href="aanbod/#leden">Voor VvE's en leden</a></p>
+  <section class="band"><div class="wrap">
+    <div class="section-head midden"><p class="eyebrow">Waar kunnen we je mee helpen?</p><h2>Kies wat bij jou past</h2></div>
+    <div class="deuren">
+      <a class="deur" href="huurders/"><h3>Ik huur</h3><p>Melding doen, weten wat er daarna gebeurt en wat je bij spoed doet.</p><span class="ga">Voor huurders</span></a>
+      <a class="deur" href="huurders/#vve"><h3>Ik ben VvE-lid</h3><p>Iets melden aan het gebouw of de stukken van je VvE opvragen.</p><span class="ga">Voor VvE-leden</span></a>
+      <a class="deur donker" href="eigenaren/"><h3>Ik ben eigenaar of beheerder</h3><p>Klaar met alle meldingen en het gedoe van de VvE op je bordje? Wij nemen het over.</p><span class="ga">Laat je ontzorgen</span></a>
     </div>
-  </section>
+  </div></section>
 
-  <section id="wij">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Wie wij zijn</p>
-        <h2>Compact, betrokken en direct</h2>
-        <p>PandPartners hoort bij Marbas Groep, opgericht door Martin van Kaam en Bas Kohlbrugge. Zij kopen zelf vastgoed en blijven er daarna actief bij betrokken.</p>
-      </div>
-      <div class="team">
-        <figure><img src="team/martin.jpg" alt="Martin van Kaam" width="640" height="800" loading="lazy"><figcaption><h3>Martin van Kaam</h3><p>Houdt zich bezig met aankoop, financiering en structuur en bewaakt de operationele en financiële prestaties.</p></figcaption></figure>
-        <figure><img src="team/bas.jpg" alt="Bas Kohlbrugge" width="640" height="800" loading="lazy"><figcaption><h3>Bas Kohlbrugge</h3><p>Stuurt op verhuur, rendement en verbetering van vastgoed, met een breed netwerk om het werk gedaan te krijgen.</p></figcaption></figure>
-      </div>
+  <section id="wij"><div class="wrap midden">
+    <div class="section-head midden"><p class="eyebrow">Wie wij zijn</p><h2>De mensen achter PandPartners</h2><p>PandPartners is onderdeel van Marbas Groep. Marbas heeft zelf vastgoed, dus we kennen het van dichtbij.</p></div>
+    <div class="wij">
+      <figure><img src="team/martin-rond.jpg" alt="Martin van Kaam" width="520" height="520" loading="lazy"><figcaption><h3>Martin van Kaam</h3><p>Medeoprichter van Marbas Groep</p></figcaption></figure>
+      <figure><img src="team/bas-rond.jpg" alt="Bas Kohlbrugge" width="550" height="550" loading="lazy"><figcaption><h3>Bas Kohlbrugge</h3><p>Medeoprichter van Marbas Groep</p></figcaption></figure>
     </div>
-  </section>
-
-  <section id="huurders" class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Voor huurders</p>
-        <h2>Jij gebruikt het pand, wij zorgen dat het klopt</h2>
-        <p>Meld iets via het meldformulier of bel <a href="tel:+31362070042">036 207 0042</a>. Wij bevestigen de ontvangst, zetten een vakman in en je hoort wat er gedaan is.</p>
-        <p><strong>Spoed buiten kantoortijd?</strong> Bel hetzelfde nummer en kies optie 1. Bij brand, gaslucht of gevaar bel je <a href="tel:112">112</a>.</p>
-      </div>
-      <p class="cta"><a class="btn btn-primary" href="melding/">Melding doen</a></p>
-    </div>
-  </section>
+    <a class="groep" href="https://marbas.nl">Onderdeel van Marbas Groep</a>
+  </div></section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
+    <div class="nood">
+      <a href="tel:+31362070042"><span>Spoed buiten kantoortijd<small>Bel en kies optie 1</small></span><b>036 207 0042</b></a>
+      <a href="tel:112"><span>Brand, gaslucht of gevaar<small>Bel meteen het alarmnummer</small></span><b>112</b></a>
+    </div>
     <div class="cols">
       <div>
-        <a class="logo" href="#top" aria-label="PandPartners, naar boven" style="margin-bottom:12px"><svg xmlns='http://www.w3.org/2000/svg' viewBox='54 9 92 116' class='brandmark' aria-hidden='true'><g transform='translate(0 8)'><rect x='86' y='2.8' width='28' height='2.4' fill='var(--fg)'/><rect x='88.5' y='7.2' width='23' height='1.6' fill='var(--fg)'/><polyline points='57.5,50 57.5,37.5 74,37.5 74,25 89.5,25 89.5,12.4 110.5,12.4 110.5,25 126,25 126,37.5 142.5,37.5 142.5,50' fill='none' stroke='var(--fg)' stroke-width='3.2'/></g><g transform='translate(100 88) scale(0.9) translate(-100 -75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/><g transform='rotate(180 100 75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/></g></g></svg><span aria-hidden="true">PANDPARTNERS</span></a>
-        <p>Goed voor vastgoed. De schakel tussen huurder en eigenaar. Onderdeel van Marbas Groep.</p>
+        <a class="logo" href="./" aria-label="PandPartners, naar de homepage" style="margin-bottom:16px"><svg xmlns='http://www.w3.org/2000/svg' viewBox='54 9 92 116' class='brandmark' aria-hidden='true'><g transform='translate(0 8)'><rect x='86' y='2.8' width='28' height='2.4' fill='var(--fg)'/><rect x='88.5' y='7.2' width='23' height='1.6' fill='var(--fg)'/><polyline points='57.5,50 57.5,37.5 74,37.5 74,25 89.5,25 89.5,12.4 110.5,12.4 110.5,25 126,25 126,37.5 142.5,37.5 142.5,50' fill='none' stroke='var(--fg)' stroke-width='3.2'/></g><g transform='translate(100 88) scale(0.9) translate(-100 -75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/><g transform='rotate(180 100 75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/></g></g></svg><span aria-hidden="true">PANDPARTNERS</span></a>
+        <p>Goed voor vastgoed. Onderdeel van <a href="https://marbas.nl">Marbas Groep</a>.</p>
       </div>
       <div>
         <h3>Contact</h3>
-        <ul>
-          <li>Argonweg 39, 1362 AB Almere</li>
-          <li><a href="tel:+31362070042">036 207 0042</a></li>
-          <li><a href="mailto:info@pandpartners.nl">info@pandpartners.nl</a></li>
-        </ul>
+        <ul><li><a href="tel:+31362070042">036 207 0042</a></li><li><a href="mailto:info@pandpartners.nl">info@pandpartners.nl</a></li><li>Argonweg 39, 1362 AB Almere</li></ul>
       </div>
       <div>
-        <h3>Portaal</h3>
-        <ul>
-          <li><a href="melding/">Melding doen</a></li>
-          <li><a href="portaal/">Mijn portaal</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Bereikbaarheid</h3>
-        <ul>
-          <li>Spoed buiten kantoortijd: <a href="tel:+31362070042">036 207 0042</a>, optie 1</li>
-          <li>Bij brand, gaslucht of gevaar bel je <a href="tel:112">112</a></li>
-        </ul>
+        <h3>Snel naar</h3>
+        <ul><li><a href="melding/">Melding doen</a></li><li><a href="huurders/">Huurders en VvE-leden</a></li><li><a href="eigenaren/">Eigenaren en VvE-beheerders</a></li><li><a href="portaal/">Inloggen</a></li></ul>
       </div>
     </div>
-    <p class="legal">PandPartners B.V. i.o. · <a href="privacy/">Privacyverklaring</a></p>
+    <p class="legal"><span>PandPartners B.V. i.o.</span><a href="privacy/">Privacyverklaring</a></p>
   </div>
 </footer>
-
 
 </body>
 </html>

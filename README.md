@@ -1,3 +1,3 @@
 # pandpartners.nl
 
-Website PandPartners (nog noindex), gehost op GitHub Pages vanaf `main`. Pagina's: `index.html`, `aanbod/`, `melding/` (opent een mail aan info@pandpartners.nl), `privacy/` en `portaal/`.
+Website PandPartners (nog noindex), gehost op GitHub Pages vanaf `main`. Huurders en VvE-leden staan voorop. Pagina's: `index.html`, `huurders/`, `eigenaren/`, `aanbod/`, `melding/` (verstuurt via de dienst `pandpartners-portaal`), `privacy/` en `portaal/`. Gedeelde opmaak in `site.css` (portaal heeft eigen opmaak). Verhoog `?v=` na een wijziging in `site.css`.
