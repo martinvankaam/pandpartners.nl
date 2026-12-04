@@ -63,8 +63,8 @@
     </div>
     <div id="klaar" class="klaar" hidden>
       <h2>Versturen lukte niet</h2>
-      <p>Je melding is nog niet bij ons. Bel <a href="tel:+31362070042">036 207 0042</a>, of mail je melding zelf naar <a href="mailto:info@pandpartners.nl">info@pandpartners.nl</a>.</p>
-      <div class="cta"><a class="btn btn-primary" id="opnieuw" href="mailto:info@pandpartners.nl">Open in je mailprogramma</a></div>
+      <p>Je melding is nog niet bij ons. Bel <a href="tel:+31362070042">036 207 0042</a>, of mail je melding zelf naar <a href="mailto:team@pandpartners.nl">team@pandpartners.nl</a>.</p>
+      <div class="cta"><a class="btn btn-primary" id="opnieuw" href="mailto:team@pandpartners.nl">Open in je mailprogramma</a></div>
     </div>
   </div></section>
 </main>
@@ -82,7 +82,7 @@
       </div>
       <div>
         <h3>Contact</h3>
-        <ul><li><a href="tel:+31362070042">036 207 0042</a></li><li><a href="mailto:info@pandpartners.nl">info@pandpartners.nl</a></li><li>Argonweg 39, 1362 AB Almere</li><li>Maandag t/m vrijdag, 9.00 tot 17.00 uur</li></ul>
+        <ul><li><a href="tel:+31362070042">036 207 0042</a></li><li><a href="mailto:team@pandpartners.nl">team@pandpartners.nl</a></li><li>Argonweg 39, 1362 AB Almere</li><li>Maandag t/m vrijdag, 9.00 tot 17.00 uur</li></ul>
       </div>
       <div>
         <h3>Snel naar</h3>
@@ -139,7 +139,7 @@ form.addEventListener('submit', async e => {
     form.hidden = true; blok.hidden = false; blok.scrollIntoView(); blok.focus();
   } catch (x) {
     const tekst = 'Naam: ' + data.naam + '\nAdres: ' + data.adres + '\nTelefoon: ' + data.tel + '\nOnderwerp: ' + data.soort + '\n\n' + data.tekst;
-    document.getElementById('opnieuw').href = 'mailto:info@pandpartners.nl?subject=' + encodeURIComponent('Melding: ' + data.soort + ', ' + data.adres) + '&body=' + encodeURIComponent(tekst);
+    document.getElementById('opnieuw').href = 'mailto:team@pandpartners.nl?subject=' + encodeURIComponent('Melding: ' + data.soort + ', ' + data.adres) + '&body=' + encodeURIComponent(tekst);
     herstel(); const blok = document.getElementById('klaar'); blok.hidden = false; blok.scrollIntoView();
   }
 });
