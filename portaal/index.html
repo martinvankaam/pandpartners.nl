@@ -80,6 +80,7 @@ h1,h2,h3,.chain h3,.svc h3{font-family:'Fraunces',Georgia,serif; font-weight:400
 html{font-size:17px} body{font-size:1rem; -webkit-font-smoothing:antialiased}
 header .brand{font-size:1.05rem} .brandmark{height:62px}
 @media (max-width:520px){header .brand{font-size:.78rem} .brandmark{height:50px}}
+a{text-decoration:none; font-weight:600}
 </style>
 </head>
 <body>
@@ -164,7 +165,7 @@ const accounts = () => DEMO;
 
 function renderAuth(tab='in', melding=''){
   document.getElementById('who').textContent=''; document.getElementById('logout').hidden=true; document.getElementById('banner').textContent='Mijn portaal van PandPartners.';
-  app.innerHTML = `<div class="auth card"><h1>Mijn portaal</h1><p class="note" style="margin-bottom:16px">Voor eigenaren. Ben je huurder? <a href="../melding/">Doe hier je melding</a>.</p>
+  app.innerHTML = `<div class="auth card"><h1>Mijn portaal</h1><p class="note" style="margin-bottom:16px">Voor huurders, VvE-leden en eigenaren. Geen inloggegevens of iets niet duidelijk? Bel <a href="tel:+31362070042">036 207 0042</a>. Meteen iets melden kan <a href="../melding/">via het formulier</a>.</p>
     <form id="auth">
       <label>Gebruikersnaam<input name="u" required autocomplete="username" autocapitalize="none"></label>
       <label>Wachtwoord<input name="p" type="password" required autocomplete="current-password"></label>

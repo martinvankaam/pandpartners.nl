@@ -319,3 +319,16 @@ footer{margin-top:24px}
 .wij{gap:clamp(24px,5vw,64px)}
 .wij .letters{width:clamp(130px,18vw,210px); aspect-ratio:1; border-radius:50%; margin:0 auto 16px; display:grid; place-items:center; background:#171514; color:#CDB9A4; font-family:var(--font-display); font-size:2.4rem; border:6px solid var(--surface); box-shadow:0 0 0 1px var(--line)}
 @media (max-width:520px){.wij{flex-wrap:wrap; gap:22px 18px} .wij figure{width:140px} .wij img,.wij .letters{width:130px}}
+/* Portaalblok */
+.pks{display:grid; gap:20px; grid-template-columns:repeat(3,minmax(0,1fr))}
+.pks.n2{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:820px; margin-inline:auto}
+.pks.n1{grid-template-columns:minmax(0,1fr); max-width:520px; margin:28px auto 0}
+.pk{background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:28px; display:grid; gap:12px; align-content:start}
+section:not(.band) .pk{background:var(--surface)}
+.pk h3{font-size:1.4rem} .pk > p{color:var(--muted)}
+.pk ul{list-style:none; margin:4px 0 0; padding:0; display:grid; gap:10px}
+.pk li{display:flex; gap:12px} .pk li::before{content:"\2713"; color:var(--taupe-ink); font-weight:600}
+.belregel{display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; text-align:center; margin-top:28px; background:var(--soft); border-radius:20px; padding:20px 24px}
+.belregel .pil{font-size:1rem; padding:10px 20px}
+@media (max-width:860px){.pks,.pks.n2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.nav ul{gap:14px} .nav ul a{font-size:.8rem}}
