@@ -228,7 +228,7 @@ footer{font-size:.95rem}
 html{scroll-padding-top:112px}
 @media (max-width:860px){html{scroll-padding-top:104px} .nav{padding-block:8px; gap:4px 12px} .logo .brandmark{height:38px} .nav ul{flex-wrap:nowrap; justify-content:space-between; gap:8px} .nav ul a{font-size:.82rem; white-space:nowrap; line-height:1.5} .nav>.btn{padding:6px 11px; font-size:.84rem}}
 footer .legal a{color:inherit}
-.smal{max-width:760px} .klaar{margin-top:28px; display:grid; gap:14px; background:var(--soft); border-radius:3px; padding:24px} .klaar[hidden]{display:none} .klaar .cta{margin-top:0} .tekstpagina{max-width:760px; display:grid; gap:12px} .tekstpagina h2{font-size:1.35rem; margin-top:18px} .tekstpagina ul{margin:0; padding-left:20px} #melden .btn{justify-self:start}
+.smal{max-width:760px} .klaar{margin-top:28px; display:grid; gap:14px; background:var(--soft); border-radius:3px; padding:24px} .klaar[hidden]{display:none} .klaar .cta{margin-top:0} .tekstpagina{max-width:760px; display:grid; gap:12px} .tekstpagina h2{font-size:1.35rem; margin-top:18px} .tekstpagina ul{margin:0; padding-left:20px} #melden .btn{justify-self:start} #melden[hidden]{display:none} .val{position:absolute; left:-9999px} .fout{color:var(--warn); font-weight:600}
 </style>
 
 </head>
@@ -251,7 +251,7 @@ footer .legal a{color:inherit}
   <div class="wrap intro">
     <p class="eyebrow">Voor huurders en VvE-leden</p>
     <h1>Melding doen</h1>
-    <p>Vul in wat er aan de hand is. Je mailprogramma opent met de melding erin. <strong>Pas als je die mail verstuurt, komt hij bij ons binnen.</strong></p>
+    <p>Vul in wat er aan de hand is en verstuur. Je melding komt direct bij ons binnen en je krijgt een bevestiging per e-mail.</p>
     <p>Spoed? Bel <a href="tel:+31362070042">036 207 0042</a>, buiten kantoortijd kies je optie 1. Bij brand, gaslucht of gevaar bel je <a href="tel:112">112</a>.</p>
   </div>
   <section><div class="wrap smal">
@@ -259,16 +259,24 @@ footer .legal a{color:inherit}
       <label>Je naam<input name="naam" required autocomplete="name"></label>
       <label>Adres en eventueel unit of appartement<input name="adres" required autocomplete="street-address"></label>
       <label>Telefoonnummer<input name="tel" type="tel" required autocomplete="tel"></label>
+      <label>E-mailadres<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
       <label>Waar gaat het over?<select name="soort"><option>Lekkage of vocht</option><option>Verwarming of warm water</option><option>Elektra of verlichting</option><option>Deur, slot of toegang</option><option>Iets anders</option></select></label>
-      <label>Wat is er aan de hand?<textarea name="tekst" required maxlength="1000"></textarea></label>
-      <p class="note">Foto's kun je in de mail als bijlage toevoegen. Wat we met je gegevens doen, staat in de <a href="../privacy/">privacyverklaring</a>.</p>
-      <button class="btn btn-primary" type="submit">Mail met melding openen</button>
+      <label>Wat is er aan de hand?<textarea name="tekst" required maxlength="2000"></textarea></label>
+      <label>Foto's (niet verplicht, maximaal 3)<input name="fotos" type="file" accept="image/*" multiple></label>
+      <label class="val" aria-hidden="true">Laat dit leeg<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="note">Wat we met je gegevens doen, staat in de <a href="../privacy/">privacyverklaring</a>.</p>
+      <button class="btn btn-primary" type="submit">Melding versturen</button>
+      <p id="fout" class="fout" role="alert" hidden></p>
     </form>
+    <div id="verzonden" class="klaar" role="status" tabindex="-1" hidden>
+      <h2>Je melding is verstuurd</h2>
+      <p id="bevestiging"></p>
+      <div class="cta"><a class="btn btn-ghost" href="../">Naar de homepage</a></div>
+    </div>
     <div id="klaar" class="klaar" hidden>
-      <h2>Nog één stap: verstuur de mail</h2>
-      <p>Opent er geen mailprogramma? Kopieer de tekst en mail hem naar <a href="mailto:info@pandpartners.nl">info@pandpartners.nl</a>, of bel ons.</p>
-      <textarea id="tekstblok" readonly rows="10" aria-label="Tekst van je melding"></textarea>
-      <div class="cta"><button class="btn btn-primary" type="button" id="kopieer">Tekst kopiëren</button> <a class="btn btn-ghost" id="opnieuw" href="#">Mail opnieuw openen</a></div>
+      <h2>Versturen lukte niet</h2>
+      <p>Je melding is nog niet bij ons. Bel <a href="tel:+31362070042">036 207 0042</a>, of mail je melding zelf naar <a href="mailto:info@pandpartners.nl">info@pandpartners.nl</a>.</p>
+      <div class="cta"><a class="btn btn-primary" id="opnieuw" href="mailto:info@pandpartners.nl">Open in je mailprogramma</a></div>
     </div>
   </div></section>
 </main>
@@ -310,23 +318,52 @@ footer .legal a{color:inherit}
 
 <script>
 'use strict';
-document.getElementById('melden').addEventListener('submit', e => {
+const API = location.hostname==='localhost' ? 'http://localhost:8788' : 'https://pandpartners-portaal.ancient-snowflake-c853.workers.dev';
+const form = document.getElementById('melden'), knop = form.querySelector('button[type=submit]'), fout = document.getElementById('fout');
+const toonFout = t => { fout.textContent = t; fout.hidden = !t; };
+
+// Foto's verkleinen in de browser: sneller versturen en locatiegegevens uit de foto verdwijnen.
+async function verklein(bestand, max, kwaliteit) {
+  const url = URL.createObjectURL(bestand);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const f = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * f); c.height = Math.round(img.naturalHeight * f);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', kwaliteit).split(',')[1];
+  } finally { URL.revokeObjectURL(url); }
+}
+
+form.addEventListener('submit', async e => {
   e.preventDefault();
-  const f = new FormData(e.target), v = k => String(f.get(k)).trim();
-  const onderwerp = 'Melding: ' + v('soort') + ', ' + v('adres');
-  const tekst = 'Naam: ' + v('naam') + '\nAdres: ' + v('adres') + '\nTelefoon: ' + v('tel') + '\nOnderwerp: ' + v('soort') + '\n\n' + v('tekst');
-  const url = 'mailto:info@pandpartners.nl?subject=' + encodeURIComponent(onderwerp) + '&body=' + encodeURIComponent(tekst);
-  const blok = document.getElementById('klaar');
-  document.getElementById('tekstblok').value = tekst;
-  document.getElementById('opnieuw').href = url;
-  blok.hidden = false;
-  blok.scrollIntoView();
-  location.href = url;
-});
-document.getElementById('kopieer').addEventListener('click', async e => {
-  const t = document.getElementById('tekstblok');
-  try { await navigator.clipboard.writeText(t.value); e.target.textContent = 'Gekopieerd'; }
-  catch (x) { t.select(); e.target.textContent = 'Geselecteerd, kopieer zelf'; }
+  toonFout(''); document.getElementById('klaar').hidden = true;
+  const f = new FormData(form), v = k => String(f.get(k) || '').trim();
+  const bestanden = [...form.elements.fotos.files];
+  if (bestanden.length > 3) return toonFout('Kies maximaal 3 foto’s.');
+  const data = { naam: v('naam'), adres: v('adres'), tel: v('tel'), email: v('email'), soort: v('soort'), tekst: v('tekst'), website: v('website'), fotos: [] };
+  knop.disabled = true; knop.textContent = 'Bezig met versturen';
+  const herstel = () => { knop.disabled = false; knop.textContent = 'Melding versturen'; };
+  try {
+    for (const b of bestanden) {
+      let d = await verklein(b, 1600, .8);
+      if (d.length > 1050000) d = await verklein(b, 1200, .7);
+      data.fotos.push({ data: d });
+    }
+  } catch (x) { herstel(); return toonFout('Een foto kon niet worden gelezen. Kies een andere foto of verstuur zonder.'); }
+  try {
+    const r = await fetch(API + '/melding', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(30000) });
+    const j = await r.json();
+    if (r.status === 400 || r.status === 429) { herstel(); return toonFout(j.error); }
+    if (!r.ok) throw new Error(j.error);
+    const blok = document.getElementById('verzonden');
+    document.getElementById('bevestiging').textContent = j.bevestiging ? 'Je krijgt een bevestiging op ' + data.email + '. We nemen contact met je op.' : 'We nemen contact met je op.';
+    form.hidden = true; blok.hidden = false; blok.scrollIntoView(); blok.focus();
+  } catch (x) {
+    const tekst = 'Naam: ' + data.naam + '\nAdres: ' + data.adres + '\nTelefoon: ' + data.tel + '\nOnderwerp: ' + data.soort + '\n\n' + data.tekst;
+    document.getElementById('opnieuw').href = 'mailto:info@pandpartners.nl?subject=' + encodeURIComponent('Melding: ' + data.soort + ', ' + data.adres) + '&body=' + encodeURIComponent(tekst);
+    herstel(); const blok = document.getElementById('klaar'); blok.hidden = false; blok.scrollIntoView();
+  }
 });
 </script>
 </body>
