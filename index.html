@@ -189,6 +189,12 @@ footer{font-size:.95rem}
 @media (max-width:860px){html{font-size:17px}}
 @media (max-width:520px){.logo{font-size:.78rem; gap:10px} .brandmark{height:52px}}
 @media (max-width:520px){.logo{font-size:.68rem; letter-spacing:.18em; gap:8px} .brandmark{height:48px} .nav{gap:12px} .nav>.btn{padding:8px 11px; font-size:.86rem} .nav ul{gap:14px} .nav ul a{font-size:.88rem}}
+
+/* Lagere kopbalk op de telefoon */
+html{scroll-padding-top:112px}
+@media (max-width:860px){html{scroll-padding-top:104px} .nav{padding-block:8px; gap:4px 12px} .logo .brandmark{height:38px} .nav ul{flex-wrap:nowrap; justify-content:space-between; gap:8px} .nav ul a{font-size:.82rem; white-space:nowrap; line-height:1.5} .nav>.btn{padding:6px 11px; font-size:.84rem}}
+footer .legal a{color:inherit}
+.svc h3 a{text-decoration:none} .svc h3 a:hover{text-decoration:underline}
 </style>
 
 </head>
@@ -215,8 +221,8 @@ footer{font-size:.95rem}
       <h1>Goed voor vastgoed</h1>
       <p class="lead">Wij zijn de schakel tussen huurder en vastgoedeigenaar. Wij doen het vastgoedbeheer, zijn goed bereikbaar en zorgen dat jij prettig woont of werkt in een pand dat in topconditie is.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="portaal/#melding">Melding doen</a>
-        <a class="btn btn-ghost" href="#eigenaren">Ik ben eigenaar</a>
+        <a class="btn btn-primary" href="melding/">Melding doen</a>
+        <a class="btn btn-ghost" href="aanbod/">Ik ben eigenaar</a>
       </div>
     </div>
     <svg class="facade" viewBox="0 0 400 440" role="img" aria-label="Twee panden naast elkaar met verlichte ramen">
@@ -259,7 +265,7 @@ footer{font-size:.95rem}
         <h2>Jij gebruikt het pand, wij zorgen dat het klopt</h2>
       </div>
       <div class="trio">
-        <div><h3>Goed bereikbaar</h3><p>Meld iets in het portaal of bel 036 230 2556. Je ziet wat er met je melding gebeurt.</p></div>
+        <div><h3>Goed bereikbaar</h3><p>Meld iets via het meldformulier of bel 036 230 2556. Wij bevestigen de ontvangst en je hoort wat er gedaan is.</p></div>
         <div><h3>Een prettige plek</h3><p>Schone en verzorgde ruimtes, onderhoud op tijd en iemand die meedenkt.</p></div>
         <div><h3>Met een gerust hart</h3><p>Wij bewaken de keuringen, zodat je het pand veilig kunt gebruiken.</p></div>
       </div>
@@ -285,15 +291,19 @@ footer{font-size:.95rem}
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Diensten</p>
-        <h2>Huurbeheer en VvE-beheer</h2>
+        <h2>Vier modules, los of samen</h2>
       </div>
       <div class="services">
-        <article class="svc"><h3>Huurbeheer</h3><p>Voor woningen en bedrijfsruimten.</p>
-          <ul><li>Verhuur, huurcontracten en oplevering</li><li>Huurincasso, indexering en overzichten</li><li>Onderhoud, keuringen en meldingen</li><li>Eén aanspreekpunt voor de huurder</li></ul></article>
-        <article class="svc"><h3>VvE-beheer</h3><p>Voor verenigingen van eigenaars.</p>
-          <ul><li>Begroting, jaarrekening en servicekosten</li><li>Vergaderingen en besluiten</li><li>Meerjarenonderhoudsplan en uitvoering</li><li>Aanspreekpunt voor gebruikers en bestuur</li></ul></article>
+        <article class="svc"><h3><a href="aanbod/#financieel">Financieel beheer</a></h3><p>Je huur komt binnen en je weet waar je staat.</p>
+          <ul><li>Huurnota’s en huurincasso</li><li>Jaarlijkse huurverhoging</li><li>Servicekostenafrekening</li></ul></article>
+        <article class="svc"><h3><a href="aanbod/#operationeel">Operationeel en technisch beheer</a></h3><p>Meldingen worden opgelost en onderhoud is gepland.</p>
+          <ul><li>Meldingen aannemen en opvolgen</li><li>Keuringen en onderhoudscontracten</li><li>Onderhoudsplan en begroting voor meerdere jaren</li></ul></article>
+        <article class="svc"><h3><a href="aanbod/#verhuur">Verhuur</a></h3><p>Van opzegging tot nieuwe huurder.</p>
+          <ul><li>Huurcontracten en opzeggingen</li><li>Oplevering bij vertrek</li><li>Bezichtigingen, screening en welkom</li></ul></article>
+        <article class="svc"><h3><a href="aanbod/#vve">VvE-beheer</a></h3><p>De vereniging draait en voldoet aan wat de wet vraagt.</p>
+          <ul><li>Vergadering met notulen</li><li>Begroting, jaarrekening en bijdragen</li><li>Verzekering en wettelijke verplichtingen</li></ul></article>
       </div>
-      <p class="cta"><a class="btn btn-primary" href="aanbod/">Bekijk ons aanbod</a></p>
+      <p class="cta"><a class="btn btn-primary" href="aanbod/">Bekijk ons aanbod</a> <a class="btn btn-ghost" href="aanbod/#leden">Voor VvE's en leden</a></p>
     </div>
   </section>
 
@@ -304,7 +314,7 @@ footer{font-size:.95rem}
         <h2>Zo pakken wij een melding op</h2>
       </div>
       <ol class="steps">
-        <li><h3>Melding</h3><p>Je meldt het in het portaal, per telefoon of per mail.</p></li>
+        <li><h3>Melding</h3><p>Je meldt het via het meldformulier, per telefoon of per mail.</p></li>
         <li><h3>Beoordeling</h3><p>Wij bepalen de urgentie en wie het oplost, en bevestigen de ontvangst.</p></li>
         <li><h3>Uitvoering</h3><p>Een vakman pakt het op. Wij bewaken de planning.</p></li>
         <li><h3>Terugkoppeling</h3><p>Jij hoort wat er gedaan is. De eigenaar ziet het ook.</p></li>
@@ -315,12 +325,12 @@ footer{font-size:.95rem}
   <section id="portaal">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Mijn portaal</p>
-        <h2>Eén ingang voor huurders en eigenaren</h2>
-        <p>Maak zelf een account aan of log in. Bij spoed bel je 036 230 2556, bij brand, gaslucht of gevaar bel je 112.</p>
+        <p class="eyebrow">Melden en portaal</p>
+        <h2>Direct naar de juiste plek</h2>
+        <p>Huurders doen een melding, eigenaren loggen in op Mijn portaal. Bij spoed bel je 036 230 2556, bij brand, gaslucht of gevaar bel je 112.</p>
       </div>
       <div class="portal">
-        <a class="pcard" href="portaal/"><h3>Ik ben huurder</h3><p>Meldingen doen en volgen, je facturen en de keuringen van je pand.</p><span class="go">Naar het portaal</span></a>
+        <a class="pcard" href="melding/"><h3>Ik ben huurder</h3><p>Meld iets aan je woning of bedrijfsruimte. Een account heb je niet nodig.</p><span class="go">Naar het meldformulier</span></a>
         <a class="pcard" href="portaal/"><h3>Ik ben eigenaar</h3><p>Je vastgoed, openstaande huurfacturen en het resultaat.</p><span class="go">Naar het portaal</span></a>
       </div>
     </div>
@@ -345,19 +355,19 @@ footer{font-size:.95rem}
       <div>
         <h3>Portaal</h3>
         <ul>
-          <li><a href="portaal/#melding">Melding doen</a></li>
+          <li><a href="melding/">Melding doen</a></li>
           <li><a href="portaal/">Mijn portaal</a></li>
         </ul>
       </div>
       <div>
         <h3>Bereikbaarheid</h3>
         <ul>
-          <li>Kantoor: [openingstijden]</li>
-          <li>Spoed buiten kantoortijd: [nummer]</li>
+          <li>Bij spoed bel je <a href="tel:+31362302556">036 230 2556</a></li>
+          <li>Bij brand, gaslucht of gevaar bel je <a href="tel:112">112</a></li>
         </ul>
       </div>
     </div>
-    <p class="legal">KvK [nummer] · btw [nummer] · Privacyverklaring · Algemene voorwaarden</p>
+    <p class="legal">PandPartners B.V. i.o. · <a href="privacy/">Privacyverklaring</a></p>
   </div>
 </footer>
 

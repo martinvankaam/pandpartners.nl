@@ -85,7 +85,7 @@ header .brand{font-size:1.05rem} .brandmark{height:62px}
 </div>
 <script>
 'use strict';
-/* Voorbeeld zonder server: accounts en meldingen staan alleen in deze browser. Dit is geen beveiliging. */
+/* Het huurdersdeel is een voorbeeld zonder server, dit is geen beveiliging. Eigenaren loggen in via de beveiligde dienst. */
 const DEMO = {
   marbasgroep:   {naam:'Marbas Groep',    rol:'huurder',  code:'460fe9f13a42f217231c854de5380097e19ac19507ed26c71c555f08a846bcfb'}
 };
@@ -151,30 +151,22 @@ async function hash(u,p){
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pp:'+u+':'+p));
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
-const accounts = () => ({...store.get('accounts',{}), ...DEMO});
+const accounts = () => DEMO;
 
 function renderAuth(tab='in', melding=''){
-  document.getElementById('who').textContent=''; document.getElementById('logout').hidden=true; document.getElementById('banner').textContent='Mijn portaal van Pandpartners. Voorbeeldaccounts bevatten verzonnen gegevens.';
-  const nieuw = tab==='nieuw';
-  app.innerHTML = `<div class="auth card"><h1>Mijn portaal</h1><p class="note">Voor huurders en eigenaren.</p>
-    <div class="tabs" role="tablist"><button role="tab" aria-selected="${!nieuw}" data-tab="in">Inloggen</button><button role="tab" aria-selected="${nieuw}" data-tab="nieuw">Account aanmaken</button></div>
+  document.getElementById('who').textContent=''; document.getElementById('logout').hidden=true; document.getElementById('banner').textContent='Mijn portaal van Pandpartners.';
+  app.innerHTML = `<div class="auth card"><h1>Mijn portaal</h1><p class="note" style="margin-bottom:16px">Voor eigenaren. Ben je huurder? <a href="../melding/">Doe hier je melding</a>.</p>
     <form id="auth">
-      ${nieuw?`<label>Naam of bedrijfsnaam<input name="naam" required autocomplete="off"></label>
-      <label>Ik ben<select name="rol"><option value="huurder">Huurder</option><option value="eigenaar">Vastgoedeigenaar</option></select></label>`:''}
-      <label>Gebruikersnaam<input name="u" required autocomplete="off" autocapitalize="none"></label>
-      <label>Wachtwoord<input name="p" type="password" required ${nieuw?'minlength="8"':''} autocomplete="off"></label>
-      <button class="primary" type="submit">${nieuw?'Account aanmaken':'Inloggen'}</button>
+      <label>Gebruikersnaam<input name="u" required autocomplete="username" autocapitalize="none"></label>
+      <label>Wachtwoord<input name="p" type="password" required autocomplete="current-password"></label>
+      <button class="primary" type="submit">Inloggen</button>
       <p class="msg" role="status">${esc(melding)}</p>
-      ${nieuw?'<p class="note">In dit voorbeeld blijft je account alleen in deze browser staan.</p>':''}
+      <p class="note">Een account krijg je van ons. <a href="../privacy/">Privacyverklaring</a></p>
     </form></div>`;
-  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>renderAuth(b.dataset.tab));
   app.querySelector('#auth').onsubmit = async e => {
     e.preventDefault();
     const f = new FormData(e.target), u = f.get('u').trim().toLowerCase(), code = await hash(u, f.get('p'));
-    if(nieuw){
-      if(accounts()[u] || ['levada','marbasvastgoed'].includes(u)) return renderAuth('nieuw','Deze gebruikersnaam bestaat al.');
-      const eigen = store.get('accounts',{}); eigen[u]={naam:f.get('naam').trim(),rol:f.get('rol'),code}; store.set('accounts',eigen);
-    } else if(!accounts()[u]){
+    if(!accounts()[u]){
       try{
         const d = await api('/login', {username:u, password:f.get('p')});
         return d.mustChange ? renderWachtwoord(d.token, d.naam) : laadEigenaar(d.token);
@@ -196,10 +188,6 @@ function login(u){
 document.getElementById('logout').onclick = () => {try{sessionStorage.removeItem('pp_user')}catch(x){} sessie.set(null); user=null; renderAuth()};
 
 function render(){
-  if(user.u!=='marbasgroep'){
-    app.innerHTML = `<h1>Welkom ${esc(user.naam)}</h1><div class="card" style="margin-top:20px"><p>Je account is aangemaakt. Zodra Pandpartners je ${user.rol==='huurder'?'huurcontract':'vastgoed'} heeft gekoppeld, zie je hier je gegevens.</p></div>`;
-    return;
-  }
   renderHuurder();
   window.scrollTo(0,0);
 }
@@ -210,22 +198,11 @@ function renderHuurder(){
   app.innerHTML = `<h1>${esc(o.gebouw.naam)}, ${esc(o.gebouw.plaats)}</h1><p class="note">${esc(o.naam)} · ${o.m2} m² · huur ${euro(o.huur)} per maand excl. btw</p>
     ${stats([[euro(c.openstaand),'Openstaand'],[m.filter(x=>x.status!=='Opgelost').length,'Lopende meldingen'],['036 230 2556','Bij spoed bellen']])}
     <div class="two">
-      <section id="melding"><h2>Melding doen</h2><form class="card" id="nieuw">
-        <label>Waar gaat het over?<select name="soort"><option>Lekkage of vocht</option><option>Verwarming of warm water</option><option>Elektra of verlichting</option><option>Deur, slot of toegang</option><option>Iets anders</option></select></label>
-        <label>Wat is er aan de hand?<textarea name="tekst" required maxlength="500"></textarea></label>
-        <button class="primary" type="submit">Melding plaatsen</button>
-        <p class="note">Voorbeeld: dit wordt niet verstuurd. Bij brand, gaslucht of gevaar bel je 112.</p></form></section>
+      <section><h2>Melding doen</h2><div class="card"><p>Meld iets via het meldformulier. Bij brand, gaslucht of gevaar bel je 112.</p><p><a href="../melding/">Naar het meldformulier</a></p></div></section>
       <section><h2>Jouw meldingen</h2>${table(['Datum','Onderwerp','Status'], m.map(x=>[x.datum,`${esc(x.soort)}<br><span class="note">${esc(x.tekst)}</span>`,`<span class="tag">${esc(x.status)}</span>`]))}</section>
     </div>
     <h2>Facturen 2026</h2>${table(['Maand','Factuur','Bedrag','Status'], facturen(o).map(f=>[f.maand,f.nr,euro(f.bedrag),status(f.open)]),[2])}
     <h2>Veilig gebruiken: keuringen van het pand</h2>${keuring(o.gebouw)}`;
-  app.querySelector('#nieuw').onsubmit = e => {
-    e.preventDefault();
-    const f = new FormData(e.target), tekst = f.get('tekst').trim(); if(!tekst) return;
-    const alleM = meldingen(); alleM.unshift({oid:o.id,datum:new Date().toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'}),soort:f.get('soort'),tekst,status:'Ontvangen'});
-    store.set('meldingen',alleM); render();
-  };
-  if(location.hash==='#melding') app.querySelector('#melding').scrollIntoView();
 }
 
 // ---------- Eigenaren: echte cijfers via de beveiligde dienst ----------
@@ -286,6 +263,7 @@ function toonEigenaar(d){
   });
 }
 
+if(location.hash==='#melding') location.replace('../melding/');
 let start = null; try{start=sessionStorage.getItem('pp_user')}catch(x){}
 sessie.get() ? laadEigenaar(sessie.get()) : start ? login(start) : renderAuth();
 </script>

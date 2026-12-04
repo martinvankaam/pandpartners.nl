@@ -214,6 +214,11 @@ footer{font-size:.95rem}
 .faq p{color:var(--muted)}
 @media (max-width:860px){.mods,.faq,.alles{grid-template-columns:minmax(0,1fr)} .mod,.alles{padding:24px} .alles .btn{justify-self:start}}
 @media (max-width:520px){.logo{font-size:.68rem; letter-spacing:.18em; gap:8px} .brandmark{height:48px} .nav{gap:12px} .nav>.btn{padding:8px 11px; font-size:.86rem} .nav ul{gap:14px} .nav ul a{font-size:.88rem}}
+
+/* Lagere kopbalk op de telefoon */
+html{scroll-padding-top:112px}
+@media (max-width:860px){html{scroll-padding-top:104px} .nav{padding-block:8px; gap:4px 12px} .logo .brandmark{height:38px} .nav ul{flex-wrap:nowrap; justify-content:space-between; gap:8px} .nav ul a{font-size:.82rem; white-space:nowrap; line-height:1.5} .nav>.btn{padding:6px 11px; font-size:.84rem}}
+footer .legal a{color:inherit}
 </style>
 
 </head>
@@ -237,9 +242,10 @@ footer{font-size:.95rem}
   <div class="wrap intro">
     <p class="eyebrow">Ons aanbod</p>
     <h1>Kies wat je uit handen geeft</h1>
-    <p>Vier modules, los of samen. Per module betaal je een vast bedrag per maand, op maat voor jouw complex.</p>
+    <p>Vier modules, los of samen. Per module betaal je een vast bedrag per maand, op maat voor jouw pand of complex.</p>
+    <div class="cta"><a class="btn btn-primary" href="mailto:info@pandpartners.nl?subject=Voorstel%20aanvragen">Vraag een voorstel aan</a> <a class="btn btn-ghost" href="#leden">Voor VvE's en leden</a></div>
   </div>
-  <section><div class="wrap mods"><article class="mod" id="financieel"><h2>Financieel beheer</h2><p>Je huur komt binnen en je weet waar je staat.</p><h3>Wat wij doen</h3><ul class="ja"><li>Huurnota’s maken en versturen</li><li>Huurincasso en herinneringen</li><li>Doorbetalen aan jou</li><li>Jaarlijkse huurverhoging</li><li>Servicekostenafrekening</li></ul><h3>Niet inbegrepen</h3><ul class="nee"><li>Je btw-aangifte, jaarrekening en fiscaal advies (dat doet je accountant)</li><li>Kosten van deurwaarder en advocaat</li></ul></article><article class="mod" id="operationeel"><h2>Operationeel en technisch beheer</h2><p>Meldingen worden opgelost en onderhoud is gepland.</p><h3>Wat wij doen</h3><ul class="ja"><li>Meldingen aannemen, uitzetten en opvolgen</li><li>Keuringen plannen en bewaken</li><li>Onderhoudscontracten regelen</li><li>Meerjarenonderhoudsplan (MJOP)</li><li>Meerjarenonderhoudsbegroting (MJOB)</li></ul><p class="extra">Begeleiding van grote projecten vanaf € 10.000 offreren we apart.</p><h3>Niet inbegrepen</h3><ul class="nee"><li>Het werk en materiaal zelf: dat betaal je op factuur van de uitvoerder</li></ul></article><article class="mod" id="verhuur"><h2>Verhuur</h2><p>Van opzegging tot nieuwe huurder.</p><h3>Wat wij doen</h3><ul class="ja"><li>Huurcontracten beheren</li><li>Opzeggingen verwerken</li><li>Oplevering bij vertrek</li><li>Bij een nieuwe huurder: bezichtigingen, screening, contract en welkom</li></ul><p class="extra">Een nieuwe huurder regelen kost eenmalig 1 maand huur.</p><h3>Niet inbegrepen</h3><ul class="nee"><li>Verkoop van je pand als makelaar</li></ul></article><article class="mod" id="vve"><h2>VvE-beheer</h2><p>De vereniging draait en voldoet aan wat de wet vraagt.</p><h3>Wat wij doen</h3><ul class="ja"><li>Vergadering organiseren en leiden, met notulen</li><li>Begroting en jaarrekening van de VvE</li><li>VvE-bijdragen innen</li><li>MJOP en MJOB</li><li>Verzekering en wettelijke verplichtingen</li></ul><p class="extra">Begeleiding van grote projecten vanaf € 10.000 offreren we apart.</p><h3>Niet inbegrepen</h3><ul class="nee"><li>Notariskosten</li><li>Juridische procedures</li><li>Bouwkundig onderzoek door derden</li></ul></article></div></section>
+  <section><div class="wrap mods"><article class="mod" id="financieel"><h2>Financieel beheer</h2><p>Je huur komt binnen en je weet waar je staat.</p><h3>Wat wij doen</h3><ul class="ja"><li>Huurnota’s maken en versturen</li><li>Huurincasso en herinneringen</li><li>Doorbetalen aan jou</li><li>Jaarlijkse huurverhoging</li><li>Servicekostenafrekening</li></ul><h3>Niet inbegrepen</h3><ul class="nee"><li>Je btw-aangifte, jaarrekening en fiscaal advies (dat doet je accountant)</li><li>Kosten van deurwaarder en advocaat</li></ul></article><article class="mod" id="operationeel"><h2>Operationeel en technisch beheer</h2><p>Meldingen worden opgelost en onderhoud is gepland.</p><h3>Wat wij doen</h3><ul class="ja"><li>Meldingen aannemen, uitzetten en opvolgen</li><li>Keuringen plannen en bewaken</li><li>Onderhoudscontracten regelen</li><li>Meerjarenonderhoudsplan (MJOP)</li><li>Meerjarenonderhoudsbegroting (MJOB): wat dat onderhoud kost</li></ul><p class="extra">Begeleiding van grote projecten vanaf € 10.000 offreren we apart.</p><h3>Niet inbegrepen</h3><ul class="nee"><li>Het werk en materiaal zelf: dat betaal je op factuur van de uitvoerder</li></ul></article><article class="mod" id="verhuur"><h2>Verhuur</h2><p>Van opzegging tot nieuwe huurder.</p><h3>Wat wij doen</h3><ul class="ja"><li>Huurcontracten beheren</li><li>Opzeggingen verwerken</li><li>Oplevering bij vertrek</li><li>Bij een nieuwe huurder: bezichtigingen, screening, contract en welkom</li></ul><p class="extra">Een nieuwe huurder regelen kost eenmalig 1 maand huur.</p><h3>Niet inbegrepen</h3><ul class="nee"><li>Verkoop van je pand als makelaar</li></ul></article><article class="mod" id="vve"><h2>VvE-beheer</h2><p>De vereniging draait en voldoet aan wat de wet vraagt.</p><h3>Wat wij doen</h3><ul class="ja"><li>Vergadering organiseren en leiden, met notulen</li><li>Begroting en jaarrekening van de VvE</li><li>VvE-bijdragen innen</li><li>MJOP en MJOB</li><li>Verzekering en wettelijke verplichtingen</li></ul><p class="extra">Begeleiding van grote projecten vanaf € 10.000 offreren we apart.</p><h3>Niet inbegrepen</h3><ul class="nee"><li>Notariskosten</li><li>Juridische procedures</li><li>Bouwkundig onderzoek door derden</li></ul></article></div></section>
   <section class="band"><div class="wrap">
     <div class="section-head"><p class="eyebrow">Bij elke module</p><h2>Altijd inbegrepen</h2></div>
     <div class="trio">
@@ -266,9 +272,19 @@ footer{font-size:.95rem}
     <div class="faq">
       <div><h3>Looptijd</h3><p>De beheerovereenkomst loopt 1 jaar en daarna door. Opzeggen kan met 3 maanden.</p></div>
       <div><h3>Panden toevoegen of verkopen</h3><p>Je kunt panden toevoegen en verwijderen. Verkoop je een pand, dan stopt de vergoeding 1 maand na de levering.</p></div>
-      <div><h3>Onderhoud zonder vooraf vragen</h3><p>Bij de start spreken we af tot welk bedrag wij direct mogen handelen. Spoed pakken we altijd meteen op.</p></div>
+      <div><h3>Onderhoud zonder vooraf vragen</h3><p>Bij de start spreken we af tot welk bedrag wij direct mogen handelen. Binnen dat mandaat kiezen we zelf wie het werk doet, en we vragen altijd 1 of 2 andere offertes aan. Spoed pakken we meteen op.</p></div>
       <div><h3>Contracten die wij regelen</h3><p>Contracten die wij voor je regelen en die jij tekent, zeggen we op als het beheer stopt. Ze lopen door tot het einde van de looptijd. Bij energie en afval kan dat langer zijn.</p></div>
     </div>
+  </div></section>
+  <section class="band" id="leden"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">VvE-beheer</p><h2>Voor VvE's en leden</h2><p>Een VvE is van alle leden samen. Daarom zijn we vooraf duidelijk over wie je belt en hoe we kiezen.</p></div>
+    <div class="faq">
+      <div><h3>Eén aanspreekpunt</h3><p>Bestuur en leden bereiken ons op <a href="tel:+31362302556">036 230 2556</a> en <a href="mailto:info@pandpartners.nl">info@pandpartners.nl</a>. Iets stuk aan het gebouw? Gebruik het <a href="../melding/">meldformulier</a>.</p></div>
+      <div><h3>Vergadering en stukken</h3><p>Wij organiseren en leiden de vergadering, maken de notulen en stellen de begroting en jaarrekening op. Leden kunnen de stukken van hun VvE bij ons opvragen.</p></div>
+      <div><h3>Zo kiezen we uitvoerders</h3><p>Wij hebben korte lijnen met allerlei partijen. Binnen het afgesproken mandaat kunnen we vrij kiezen, en we vragen altijd 1 of 2 andere offertes aan. Spoed pakken we meteen op.</p></div>
+      <div><h3>Open over belangen</h3><p>Embeka, een onderhoudsbedrijf, hoort net als wij bij Marbas Groep. Heeft onze groep zelf een appartement in jullie VvE, dan zeggen we dat vooraf.</p></div>
+    </div>
+    <div class="cta"><a class="btn btn-primary" href="mailto:info@pandpartners.nl?subject=Voorstel%20VvE-beheer">Vraag een voorstel aan</a></div>
   </div></section>
 </main>
 
@@ -290,19 +306,19 @@ footer{font-size:.95rem}
       <div>
         <h3>Portaal</h3>
         <ul>
-          <li><a href="../portaal/#melding">Melding doen</a></li>
+          <li><a href="../melding/">Melding doen</a></li>
           <li><a href="../portaal/">Mijn portaal</a></li>
         </ul>
       </div>
       <div>
         <h3>Bereikbaarheid</h3>
         <ul>
-          <li>Kantoor: [openingstijden]</li>
-          <li>Spoed buiten kantoortijd: [nummer]</li>
+          <li>Bij spoed bel je <a href="tel:+31362302556">036 230 2556</a></li>
+          <li>Bij brand, gaslucht of gevaar bel je <a href="tel:112">112</a></li>
         </ul>
       </div>
     </div>
-    <p class="legal">KvK [nummer] · btw [nummer] · Privacyverklaring · Algemene voorwaarden</p>
+    <p class="legal">PandPartners B.V. i.o. · <a href="../privacy/">Privacyverklaring</a></p>
   </div>
 </footer>
 
