@@ -315,3 +315,7 @@ body{margin:0}
 footer p a:not(.btn):not(.pil),footer .legal a{color:#CDB9A4; font-weight:600}
 footer{margin-top:24px}
 @media (max-width:520px){.held h1{font-size:2.35rem} .held .cta .btn{flex:1 1 100%; text-align:center}}
+/* Team: drie personen, zonder foto met letters */
+.wij{gap:clamp(24px,5vw,64px)}
+.wij .letters{width:clamp(130px,18vw,210px); aspect-ratio:1; border-radius:50%; margin:0 auto 16px; display:grid; place-items:center; background:#171514; color:#CDB9A4; font-family:var(--font-display); font-size:2.4rem; border:6px solid var(--surface); box-shadow:0 0 0 1px var(--line)}
+@media (max-width:520px){.wij{flex-wrap:wrap; gap:22px 18px} .wij figure{width:140px} .wij img,.wij .letters{width:130px}}
