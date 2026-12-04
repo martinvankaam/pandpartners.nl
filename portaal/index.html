@@ -7,20 +7,21 @@
 <meta name="color-scheme" content="light dark">
 <title>Mijn portaal, Pandpartners (voorbeeld)</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Marcellus&family=Syncopate:wght@400;700&display=swap">
 <style>
-:root{--bg:#FAF7F2;--surface:#FFF;--fg:#17261F;--muted:#5C6B62;--line:#E3DDD1;--brand:#1F4D3A;--brand-ink:#FFF;--soft:#EDE8DC;--accent:#D9673B;--ok:#1F7A5A;--warn:#A4441F}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1712;--surface:#17231C;--fg:#ECF0EA;--muted:#A3B3A8;--line:#2A3A30;--brand:#8FC9AC;--brand-ink:#0A1710;--soft:#1D2E24;--accent:#EE8A5F;--ok:#5CC49C;--warn:#F2A07C;color-scheme:dark}}
+:root{--bg:#FAF8F6; --surface:#FFFFFF; --fg:#141414; --muted:#5E564F; --line:#E5DED6; --brand:#141414; --brand-ink:#FFFFFF; --soft:#F1ECE6; --accent:#8C7A6A; --accent-ink:#FFFFFF; --taupe:#8C7A6A; --taupe-ink:#6F5F51; --ok:#2F6B4F; --warn:#8E3B2A;}
+@media (prefers-color-scheme:dark){:root{--bg:#141414; --surface:#1D1C1B; --fg:#F4F1EE; --muted:#B3A89D; --line:#35302B;
+  --brand:#F4F1EE; --brand-ink:#141414; --soft:#26231F; --accent:#B09C8A; --accent-ink:#141414; --taupe:#A8957F; --taupe-ink:#C4B2A0; --ok:#6FBF98; --warn:#F2A07C; color-scheme:dark;}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 'DM Sans',system-ui,sans-serif;padding:0 16px 48px}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0}
+h1,h2,h3{font-family:'Marcellus',system-ui,sans-serif;line-height:1.15;margin:0}
 h1{font-size:clamp(1.6rem,4vw,2.2rem)} h2{font-size:1.25rem;margin:32px 0 12px} h3{font-size:1.05rem}
 p{margin:0} a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto}
 .demo{background:var(--soft);color:var(--muted);font-size:.82rem;text-align:center;padding:8px 12px}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
-header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.2rem 'Bricolage Grotesque',system-ui,sans-serif;color:var(--brand);margin-right:auto}
-header .brand img{width:30px;height:30px;border-radius:6px}
+header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.2rem 'Marcellus',system-ui,sans-serif;color:var(--brand);margin-right:auto}
+header .brand{margin-right:auto}
 button,.btn{font:600 .95rem 'DM Sans',system-ui,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;text-decoration:none}
 button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 button.link{border:0;padding:0;color:var(--brand);text-decoration:underline;text-align:left}
@@ -36,7 +37,7 @@ textarea{min-height:90px;resize:vertical}
 .msg{font-size:.9rem;font-weight:600;color:var(--warn)}
 .note{font-size:.85rem;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
-.stat b{display:block;font:800 1.6rem 'Bricolage Grotesque',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.stat b{display:block;font:400 1.7rem 'Marcellus',system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .stat span{color:var(--muted);font-size:.88rem}
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
@@ -56,13 +57,22 @@ tr.tot td{font-weight:600;border-top:2px solid var(--line)}
 .neg{color:var(--warn)}
 .stat b span.neg{color:var(--warn);font-size:inherit}
 @media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* Tijdelijke huisstijl, 4 december 2026 */
+h1,h2,h3,.chain h3,.svc h3{font-family:'Marcellus',Georgia,serif; font-weight:400; letter-spacing:0}
+.eyebrow,.steps li::before,footer h3{font-family:'Syncopate',Arial,sans-serif; font-size:.66rem; font-weight:700; letter-spacing:.14em; color:var(--taupe-ink)}
+.logo,header .brand{display:flex; align-items:center; gap:14px; text-decoration:none; font-family:'Syncopate',Arial,sans-serif; font-weight:400; font-size:.92rem; letter-spacing:.26em; color:var(--fg)}
+.brandmark{height:50px; width:auto; flex:none}
+.btn,button,input,select,textarea{border-radius:2px}
+.svc,.card,.chain > div,.pcard,form,.who,.facade,.scroll{border-radius:3px}
+@media (max-width:520px){.logo,header .brand{font-size:.72rem; letter-spacing:.2em; gap:10px} .brandmark{height:42px}}
 </style>
 </head>
 <body>
 <div class="demo" id="banner"></div>
 <div class="wrap">
   <header>
-    <a class="brand" href="../"><img src="../favicon.svg" alt="">Pandpartners</a>
+    <a class="brand" href="../"><svg xmlns='http://www.w3.org/2000/svg' viewBox='54 9 92 116' class='brandmark' aria-hidden='true'><g transform='translate(0 8)'><rect x='86' y='2.8' width='28' height='2.4' fill='var(--fg)'/><rect x='88.5' y='7.2' width='23' height='1.6' fill='var(--fg)'/><polyline points='57.5,50 57.5,37.5 74,37.5 74,25 89.5,25 89.5,12.4 110.5,12.4 110.5,25 126,25 126,37.5 142.5,37.5 142.5,50' fill='none' stroke='var(--fg)' stroke-width='3.2'/></g><g transform='translate(100 88) scale(0.9) translate(-100 -75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/><g transform='rotate(180 100 75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/></g></g></svg><span>PANDPARTNERS</span></a>
     <span id="who" class="note"></span>
     <button id="logout" hidden>Uitloggen</button>
   </header>
