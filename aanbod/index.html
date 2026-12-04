@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<title>Aanbod, Pandpartners (voorbeeldsite)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Syncopate:wght@400;700&display=swap">
+<style>
+/* Opzet: zwart, wit en donker taupe, trapgevel uit het logo. */
+:root{
+  --bg:#FAF8F6; --surface:#FFFFFF; --fg:#141414; --muted:#5E564F; --line:#E5DED6;
+  --brand:#141414; --brand-ink:#FFFFFF; --soft:#F1ECE6; --accent:#8C7A6A; --accent-ink:#FFFFFF; --taupe:#8C7A6A; --taupe-ink:#6F5F51;
+  --ok:#2F6B4F; --warn:#8E3B2A;
+  --font-display:'Fraunces',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141414; --surface:#1D1C1B; --fg:#F4F1EE; --muted:#B3A89D; --line:#35302B;
+  --brand:#F4F1EE; --brand-ink:#141414; --soft:#26231F; --accent:#B09C8A; --accent-ink:#141414; --taupe:#A8957F; --taupe-ink:#C4B2A0; --ok:#6FBF98; --warn:#F2A07C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141414; --surface:#1D1C1B; --fg:#F4F1EE; --muted:#B3A89D; --line:#35302B;
+  --brand:#F4F1EE; --brand-ink:#141414; --soft:#26231F; --accent:#B09C8A; --accent-ink:#141414; --taupe:#A8957F; --taupe-ink:#C4B2A0; --ok:#6FBF98; --warn:#F2A07C; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:16px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+h1,h2,h3{font-family:var(--font-display); line-height:1.12; margin:0; text-wrap:balance; letter-spacing:-0.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px; margin:0 auto}
+.eyebrow{font-size:.78rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+.demo{background:var(--soft); color:var(--muted); font-size:.82rem; text-align:center; padding:8px 0}
+
+header.top{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line)}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
+.nav{display:flex; align-items:center; gap:24px; padding-block:14px; flex-wrap:wrap}
+.logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--font-display); font-weight:800; font-size:1.35rem; letter-spacing:-0.02em; color:var(--brand)}
+.logo svg.brandlogo{height:34px; width:auto; flex:none}
+.nav ul{display:flex; gap:22px; list-style:none; margin:0 0 0 auto; padding:0; flex-wrap:wrap}
+.nav ul a{text-decoration:none; font-size:.95rem; font-weight:500; color:var(--muted)}
+.nav ul a:hover{color:var(--fg)}
+.btn{display:inline-block; font:600 .95rem var(--font-body); padding:11px 20px; border-radius:8px; text-decoration:none; border:1px solid transparent; cursor:pointer}
+.btn-primary{background:var(--brand); color:var(--brand-ink)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line); color:var(--fg); background:transparent}
+.btn-ghost:hover{border-color:var(--brand)}
+
+.hero{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:48px; align-items:center; padding-block:64px 72px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.5rem); font-weight:800; margin:14px 0 18px}
+.hero .lead{font-size:1.12rem; color:var(--muted); max-width:52ch}
+.cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+.facade{width:100%; height:auto; display:block; border-radius:14px; background:var(--soft)}
+.facade .w{fill:var(--surface); stroke:var(--line); stroke-width:1.5}
+.facade .lit{fill:var(--taupe)}
+.facade .wall{fill:var(--brand)}
+.facade .door{fill:var(--bg)}
+
+section{padding-block:64px}
+.band{background:var(--surface); border-block:1px solid var(--line)}
+.section-head{max-width:62ch; margin-bottom:36px}
+.section-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem); font-weight:800; margin-top:10px}
+.section-head p{margin-top:12px; color:var(--muted)}
+
+.services{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+.svc{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:32px}
+.band .svc{background:var(--bg)}
+.svc h3{font-size:1.5rem; font-weight:800; margin-bottom:10px}
+.svc > p{color:var(--muted)}
+.svc ul{list-style:none; padding:0; margin:20px 0 0; display:grid; gap:10px}
+.svc li{display:flex; gap:12px; align-items:flex-start}
+.svc li::before{content:""; flex:none; width:8px; height:8px; margin-top:.62em; border-radius:2px; background:var(--accent)}
+
+.who{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface)}
+.who div{padding:26px; border-right:1px solid var(--line)}
+.who div:last-child{border-right:0}
+.who h3{font-size:1.05rem; font-weight:700; margin-bottom:8px}
+.who p{color:var(--muted); font-size:.95rem}
+
+.steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; list-style:none; margin:0; padding:0; counter-reset:s}
+.steps li{counter-increment:s; border-top:3px solid var(--brand); padding-top:16px}
+.steps li::before{content:"Stap " counter(s); display:block; font-size:.78rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+.steps h3{font-size:1.1rem; font-weight:700; margin-bottom:6px}
+.steps p{color:var(--muted); font-size:.95rem}
+
+.report{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:48px; align-items:start}
+form{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px; display:grid; gap:16px}
+.band form{background:var(--bg)}
+label{display:grid; gap:6px; font-size:.88rem; font-weight:600}
+input,select,textarea{font:400 1rem var(--font-body); color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:11px 12px; width:100%}
+.band input,.band select,.band textarea{background:var(--surface)}
+textarea{min-height:110px; resize:vertical}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.note{font-size:.85rem; color:var(--muted)}
+#sent{display:none; background:var(--soft); border-radius:8px; padding:12px 14px; color:var(--ok); font-weight:600; font-size:.92rem}
+#sent.show{display:block}
+
+.portal{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+.pcard{display:flex; flex-direction:column; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px; text-decoration:none}
+.pcard:hover{border-color:var(--brand)}
+.pcard h3{font-size:1.3rem; font-weight:800}
+.pcard p{color:var(--muted); flex:1}
+.pcard .go{margin-top:10px; font-weight:600; color:var(--brand)}
+.pcard .go::after{content:" \2192"}
+.family{display:flex; gap:20px; align-items:center; flex-wrap:wrap; justify-content:space-between}
+.family p{max-width:60ch; color:var(--muted)}
+.family strong{color:var(--fg)}
+
+footer{border-top:1px solid var(--line); padding-block:40px 48px; color:var(--muted); font-size:.9rem}
+.cols{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px}
+footer h3{font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; color:var(--fg)}
+footer ul{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+footer .legal{margin-top:32px; padding-top:20px; border-top:1px solid var(--line); font-size:.82rem}
+
+@media (max-width:860px){
+  .hero,.report{grid-template-columns:minmax(0,1fr); gap:32px}
+  .hero{padding-block:40px 48px}
+  .services,.portal{grid-template-columns:minmax(0,1fr)}
+  .who{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .who div:nth-child(2){border-right:0}
+  .who div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .nav ul{margin-left:0; width:100%; order:3; gap:16px}
+  .nav>.btn{margin-left:auto; padding:8px 14px}
+  section{padding-block:48px}
+}
+@media (max-width:520px){
+  .who{grid-template-columns:minmax(0,1fr)}
+  .who div{border-right:0; border-bottom:1px solid var(--line)}
+  .who div:last-child{border-bottom:0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .svc{padding:24px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+.chain{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr) auto minmax(0,1fr); gap:14px; align-items:stretch}
+.chain > div{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px}
+.chain > div.mid{background:var(--brand); color:var(--brand-ink); border-color:var(--brand)}
+.chain h3{font-size:1.25rem; font-weight:800; margin-bottom:8px}
+.chain p{font-size:.95rem}
+.chain > span{align-self:center; font-size:1.8rem; color:var(--accent); font-weight:700}
+.chain > span::before{content:"\2194"}
+.trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+.trio > div{border-top:3px solid var(--accent); padding-top:16px}
+.trio h3{font-size:1.15rem; font-weight:700; margin-bottom:6px}
+.trio p{color:var(--muted)}
+.portal{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){
+  .chain,.trio,.portal{grid-template-columns:minmax(0,1fr)}
+  .chain > span{justify-self:center}
+  .chain > span::before{content:"\2195"}
+}
+
+/* Tijdelijke huisstijl, 4 december 2026 */
+h1,h2,h3,.chain h3,.svc h3{font-family:'Fraunces',Georgia,serif; font-weight:400; letter-spacing:0}
+.eyebrow,.steps li::before,footer h3{font-family:'Syncopate',Arial,sans-serif; font-size:.66rem; font-weight:700; letter-spacing:.14em; color:var(--taupe-ink)}
+.logo,header .brand{display:flex; align-items:center; gap:14px; text-decoration:none; font-family:'Syncopate',Arial,sans-serif; font-weight:400; font-size:.92rem; letter-spacing:.26em; color:var(--fg)}
+.brandmark{height:50px; width:auto; flex:none}
+.btn,button,input,select,textarea{border-radius:2px}
+.svc,.card,.chain > div,.pcard,form,.who,.facade,.scroll{border-radius:3px}
+@media (max-width:520px){.logo,header .brand{font-size:.72rem; letter-spacing:.2em; gap:10px} .brandmark{height:42px}}
+
+/* Leesbaarheid: grotere letters en een groter logo */
+html{font-size:18px}
+body{font-size:1rem; line-height:1.65; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+.wrap{max-width:1200px}
+.nav ul a{font-size:1rem; color:var(--fg)}
+.btn{font-size:1rem}
+.eyebrow,.steps li::before,footer h3{font-size:.74rem; letter-spacing:.12em}
+.logo{font-size:1.05rem; gap:16px}
+.brandmark{height:68px; shape-rendering:geometricPrecision}
+.hero .lead{font-size:1.2rem}
+.chain p,.who p,.steps p,.note{font-size:1rem}
+.demo,footer .legal{font-size:.84rem}
+footer{font-size:.95rem}
+@media (max-width:860px){html{font-size:17px}}
+@media (max-width:520px){.logo{font-size:.78rem; gap:10px} .brandmark{height:52px}}
+
+.intro{padding-block:56px 8px}
+.intro p:not(.eyebrow){max-width:62ch}
+.intro h1{font-size:clamp(2rem,4.6vw,3.2rem); margin:12px 0 18px}
+.intro p:not(.eyebrow){color:var(--muted); font-size:1.2rem}
+.mods{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+.mod{background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--taupe); border-radius:3px; padding:32px; display:flex; flex-direction:column; gap:14px}
+.mod h2{font-size:1.7rem}
+.mod > p{color:var(--muted)}
+.mod h3{font-family:'Syncopate',Arial,sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--taupe-ink); margin-top:8px}
+.mod ul{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.mod li{display:flex; gap:12px; align-items:flex-start}
+.mod li::before{flex:none; width:1em; font-weight:600}
+.mod .ja li::before{content:"✓"; color:var(--taupe-ink)}
+.mod .nee li{color:var(--muted)}
+.mod .nee li::before{content:"×"}
+.extra{background:var(--soft); border-radius:3px; padding:12px 16px}
+.alles{background:var(--brand); color:var(--brand-ink); border-radius:3px; padding:40px; display:grid; grid-template-columns:minmax(0,1.4fr) auto; gap:28px; align-items:center}
+.alles h2{font-size:clamp(1.7rem,3.4vw,2.4rem); margin-bottom:10px}
+.alles .btn{background:var(--brand-ink); color:var(--brand)}
+.faq{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 40px}
+.faq > div{border-top:3px solid var(--taupe); padding-top:16px}
+.faq h3{font-size:1.25rem; margin-bottom:8px}
+.faq p{color:var(--muted)}
+@media (max-width:860px){.mods,.faq,.alles{grid-template-columns:minmax(0,1fr)} .mod,.alles{padding:24px} .alles .btn{justify-self:start}}
+@media (max-width:520px){.logo{font-size:.68rem; letter-spacing:.18em; gap:8px} .brandmark{height:48px} .nav{gap:12px} .nav>.btn{padding:8px 11px; font-size:.86rem} .nav ul{gap:14px} .nav ul a{font-size:.88rem}}
+</style>
+
+</head>
+<body>
+<div class="demo">Voorbeeldsite. Teksten, namen en gegevens zijn concept en nog niet definitief.</div>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="../" aria-label="Pandpartners, naar de homepage"><svg xmlns='http://www.w3.org/2000/svg' viewBox='54 9 92 116' class='brandmark' aria-hidden='true'><g transform='translate(0 8)'><rect x='86' y='2.8' width='28' height='2.4' fill='var(--fg)'/><rect x='88.5' y='7.2' width='23' height='1.6' fill='var(--fg)'/><polyline points='57.5,50 57.5,37.5 74,37.5 74,25 89.5,25 89.5,12.4 110.5,12.4 110.5,25 126,25 126,37.5 142.5,37.5 142.5,50' fill='none' stroke='var(--fg)' stroke-width='3.2'/></g><g transform='translate(100 88) scale(0.9) translate(-100 -75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/><g transform='rotate(180 100 75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/></g></g></svg><span aria-hidden="true">PANDPARTNERS</span></a>
+    <ul>
+      <li><a href="../#huurders">Voor huurders</a></li>
+      <li><a href="../#eigenaren">Voor eigenaren</a></li>
+      <li><a href="./" aria-current="page">Aanbod</a></li>
+      <li><a href="../#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary" href="../portaal/">Mijn portaal</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap intro">
+    <p class="eyebrow">Ons aanbod</p>
+    <h1>Kies wat je uit handen geeft</h1>
+    <p>Vier modules, los of samen. Per module betaal je een vast bedrag per maand, op maat voor jouw complex.</p>
+  </div>
+  <section><div class="wrap mods"><article class="mod" id="financieel"><h2>Financieel beheer</h2><p>Je huur komt binnen en je weet waar je staat.</p><h3>Wat wij doen</h3><ul class="ja"><li>Huurnota’s maken en versturen</li><li>Huurincasso en herinneringen</li><li>Doorbetalen aan jou</li><li>Jaarlijkse huurverhoging</li><li>Servicekostenafrekening</li></ul><h3>Niet inbegrepen</h3><ul class="nee"><li>Je btw-aangifte, jaarrekening en fiscaal advies (dat doet je accountant)</li><li>Kosten van deurwaarder en advocaat</li></ul></article><article class="mod" id="operationeel"><h2>Operationeel en technisch beheer</h2><p>Meldingen worden opgelost en onderhoud is gepland.</p><h3>Wat wij doen</h3><ul class="ja"><li>Meldingen aannemen, uitzetten en opvolgen</li><li>Keuringen plannen en bewaken</li><li>Onderhoudscontracten regelen</li><li>Meerjarenonderhoudsplan (MJOP)</li><li>Meerjarenonderhoudsbegroting (MJOB)</li></ul><h3>Niet inbegrepen</h3><ul class="nee"><li>Het werk en materiaal zelf: dat betaal je op factuur van de uitvoerder</li></ul></article><article class="mod" id="verhuur"><h2>Verhuur</h2><p>Van opzegging tot nieuwe huurder.</p><h3>Wat wij doen</h3><ul class="ja"><li>Huurcontracten beheren</li><li>Opzeggingen verwerken</li><li>Oplevering bij vertrek</li><li>Bij een nieuwe huurder: bezichtigingen, screening, contract en welkom</li></ul><p class="extra">Een nieuwe huurder regelen kost eenmalig 1 maand huur.</p><h3>Niet inbegrepen</h3><ul class="nee"><li>Verkoop van je pand als makelaar</li></ul></article><article class="mod" id="vve"><h2>VvE-beheer</h2><p>De vereniging draait en voldoet aan wat de wet vraagt.</p><h3>Wat wij doen</h3><ul class="ja"><li>Vergadering organiseren en leiden, met notulen</li><li>Begroting en jaarrekening van de VvE</li><li>VvE-bijdragen innen</li><li>MJOP en MJOB</li><li>Verzekering en wettelijke verplichtingen</li></ul><h3>Niet inbegrepen</h3><ul class="nee"><li>Notariskosten</li><li>Juridische procedures</li><li>Bouwkundig onderzoek door derden</li></ul></article></div></section>
+  <section class="band"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">Bij elke module</p><h2>Altijd inbegrepen</h2></div>
+    <div class="trio">
+      <div><h3>Rapportage</h3><p>Elke maand een overzicht en elk jaar een jaarrapportage.</p></div>
+      <div><h3>Contact met je accountant</h3><p>Wij schakelen rechtstreeks, jij hoeft niets door te sturen.</p></div>
+      <div><h3>Inkoopvoordeel</h3><p>Wij kopen groter in: onderhoud, schoonmaak, glasbewassing, afval, energie en meer. Het voordeel is voor jou.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap"><div class="alles">
+    <div><h2>Volledig ontzorgd</h2><p>Alle vier de modules samen, met één aanspreekpunt. Jij houdt het overzicht, wij doen het werk.</p></div>
+    <a class="btn" href="mailto:info@pandpartners.nl?subject=Voorstel%20aanvragen">Vraag een voorstel aan</a>
+  </div></div></section>
+  <section class="band"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">Zo werkt het</p><h2>Van kennismaking tot beheer</h2></div>
+    <ol class="steps">
+      <li><h3>Kennismaken</h3><p>We bespreken wat je hebt en wat je kwijt wilt.</p></li>
+      <li><h3>Opname</h3><p>We bekijken je panden, contracten en cijfers.</p></li>
+      <li><h3>Voorstel</h3><p>Je krijgt een vast maandbedrag per module.</p></li>
+      <li><h3>Overname</h3><p>Wij nemen het over en informeren je huurders.</p></li>
+    </ol>
+  </div></section>
+  <section><div class="wrap">
+    <div class="section-head"><p class="eyebrow">Goed om te weten</p><h2>Heldere afspraken</h2></div>
+    <div class="faq">
+      <div><h3>Looptijd</h3><p>De beheerovereenkomst loopt 1 jaar en daarna door. Opzeggen kan met 3 maanden.</p></div>
+      <div><h3>Panden toevoegen of verkopen</h3><p>Je kunt panden toevoegen en verwijderen. Verkoop je een pand, dan stopt de vergoeding 1 maand na de levering.</p></div>
+      <div><h3>Onderhoud zonder vooraf vragen</h3><p>Bij de start spreken we af tot welk bedrag wij direct mogen handelen. Spoed pakken we altijd meteen op.</p></div>
+      <div><h3>Contracten die wij regelen</h3><p>Contracten die wij voor je regelen en die jij tekent, zeggen we op als het beheer stopt. Ze lopen door tot het einde van de looptijd. Bij energie en afval kan dat langer zijn.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="../" aria-label="Pandpartners, naar de homepage" style="margin-bottom:12px"><svg xmlns='http://www.w3.org/2000/svg' viewBox='54 9 92 116' class='brandmark' aria-hidden='true'><g transform='translate(0 8)'><rect x='86' y='2.8' width='28' height='2.4' fill='var(--fg)'/><rect x='88.5' y='7.2' width='23' height='1.6' fill='var(--fg)'/><polyline points='57.5,50 57.5,37.5 74,37.5 74,25 89.5,25 89.5,12.4 110.5,12.4 110.5,25 126,25 126,37.5 142.5,37.5 142.5,50' fill='none' stroke='var(--fg)' stroke-width='3.2'/></g><g transform='translate(100 88) scale(0.9) translate(-100 -75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/><g transform='rotate(180 100 75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/></g></g></svg><span aria-hidden="true">PANDPARTNERS</span></a>
+        <p>Goed voor vastgoed. De schakel tussen huurder en eigenaar. Onderdeel van Marbas Groep.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>Argonweg 39, 1362 AB Almere</li>
+          <li><a href="tel:+31362302556">036 230 2556</a></li>
+          <li><a href="mailto:info@pandpartners.nl">info@pandpartners.nl</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Portaal</h3>
+        <ul>
+          <li><a href="../portaal/#melding">Melding doen</a></li>
+          <li><a href="../portaal/">Mijn portaal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bereikbaarheid</h3>
+        <ul>
+          <li>Kantoor: [openingstijden]</li>
+          <li>Spoed buiten kantoortijd: [nummer]</li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">KvK [nummer] · btw [nummer] · Privacyverklaring · Algemene voorwaarden</p>
+  </div>
+</footer>
+
+
+</body>
+</html>
