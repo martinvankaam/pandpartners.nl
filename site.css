@@ -379,3 +379,5 @@ section:not(.band) .pk{background:var(--surface)}
 .mod .ico{margin-bottom:0}
 @media (max-width:860px){.held{grid-template-columns:minmax(0,1fr)} .trio > div{max-width:46ch; margin-inline:auto}}
 @media (max-width:520px){.held h1{font-size:2.35rem}}
+/* Witte banden lopen door tot de schermrand, zodat kaarten niet tegen de zijkant plakken. */
+section.band{margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline:max(16px, env(safe-area-inset-left, 0px))}
