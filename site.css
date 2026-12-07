@@ -332,3 +332,6 @@ section:not(.band) .pk{background:var(--surface)}
 .belregel .pil{font-size:1rem; padding:10px 20px}
 @media (max-width:860px){.pks,.pks.n2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.nav ul{gap:14px} .nav ul a{font-size:.8rem}}
+
+/* Zes menupunten: op smallere schermen op een eigen regel en desnoods op twee regels. */
+@media (max-width:1000px){.nav ul{order:3; width:100%; margin-left:0; flex-wrap:wrap; justify-content:flex-start; gap:2px 16px} .nav>.btn{margin-left:auto}}
