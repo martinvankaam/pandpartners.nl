@@ -381,3 +381,13 @@ section:not(.band) .pk{background:var(--surface)}
 @media (max-width:520px){.held h1{font-size:2.35rem}}
 /* Witte banden lopen door tot de schermrand, zodat kaarten niet tegen de zijkant plakken. */
 section.band{margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline:max(16px, env(safe-area-inset-left, 0px))}
+/* Aanbod: verzamelgebouwen ingeklapt, open met een plusje. */
+.pand.gebouw{align-items:start}
+.pand.gebouw > img{height:260px; min-height:0}
+.pand.gebouw .in{align-self:center}
+.pand.gebouw:has(details[open]) .in{align-self:start}
+.pand summary{display:flex; align-items:center; justify-content:space-between; gap:16px; cursor:pointer; list-style:none; margin-top:14px; padding:14px 0; border-top:1px solid var(--line); font-weight:600}
+.pand summary::-webkit-details-marker{display:none}
+.pand summary::after{content:"+"; flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--brand); color:var(--brand-ink); font-size:1.5rem; font-weight:400; line-height:1}
+.pand details[open] summary::after{content:"\2212"}
+@media (max-width:860px){.pand.gebouw > img{height:200px}}
