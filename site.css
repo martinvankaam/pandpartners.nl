@@ -359,3 +359,23 @@ section:not(.band) .pk{background:var(--surface)}
 .pand.zonder{grid-template-columns:minmax(0,1fr)}
 @media (max-width:860px){.pand{grid-template-columns:minmax(0,1fr)} .pand > img{height:220px; min-height:0} .pand .in{padding:22px} .portaal .tegels{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.nav ul{gap:2px 0; justify-content:space-between} .nav ul a{font-size:.76rem}}
+
+/* Klantverhalen (nu nog voorbeelden) en rustiger tekstblokken. */
+.quotes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+.quote{margin:0; display:flex; flex-direction:column; justify-content:space-between; gap:22px; background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:30px}
+.quote blockquote{margin:0; font-family:var(--font-display); font-size:1.25rem; line-height:1.45}
+.quote figcaption{display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:.9rem}
+.quote figcaption span{border:1px dashed var(--taupe); border-radius:999px; padding:2px 10px; color:var(--taupe-ink); font-size:.78rem; font-weight:600}
+.section-head.midden{max-width:66ch}
+.section-head.midden p:not(.eyebrow){text-wrap:pretty}
+@media (max-width:860px){.quotes{grid-template-columns:minmax(0,1fr)}}
+/* Uitlijning: koppen op twee regels, kolommen gecentreerd onder gecentreerde koppen. */
+.held{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.held h1{font-size:clamp(2.4rem,4.4vw,3.4rem)}
+.trio{gap:32px}
+.trio > div{border-top:0; text-align:center; padding-top:0}
+.trio > div::before{content:""; display:block; width:48px; height:3px; margin:0 auto 18px; background:var(--accent)}
+.mods .mod{align-items:center; text-align:center}
+.mod .ico{margin-bottom:0}
+@media (max-width:860px){.held{grid-template-columns:minmax(0,1fr)} .trio > div{max-width:46ch; margin-inline:auto}}
+@media (max-width:520px){.held h1{font-size:2.35rem}}
