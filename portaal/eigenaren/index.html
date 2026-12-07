@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Het portaal van PandPartners voor eigenaren.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PandPartners">
+<meta property="og:title" content="PandPartners, mijn portaal">
+<meta property="og:description" content="Het portaal van PandPartners voor eigenaren.">
+<meta property="og:url" content="https://pandpartners.nl/portaal/eigenaren/">
+<meta property="og:image" content="https://pandpartners.nl/deelafbeelding.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<title>Eigenarenportaal, PandPartners</title>
+<link rel="icon" href="../../favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/png" href="../../favicon.png?v=2" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Syncopate:wght@400;700&display=swap">
+<style>
+:root{--bg:#FAF8F6; --surface:#FFFFFF; --fg:#141414; --muted:#5E564F; --line:#E5DED6; --brand:#141414; --brand-ink:#FFFFFF; --soft:#F1ECE6; --accent:#8C7A6A; --accent-ink:#FFFFFF; --taupe:#8C7A6A; --taupe-ink:#6F5F51; --ok:#2F6B4F; --warn:#8E3B2A;}
+@media (prefers-color-scheme:dark){:root{--bg:#141414; --surface:#1D1C1B; --fg:#F4F1EE; --muted:#B3A89D; --line:#35302B;
+  --brand:#F4F1EE; --brand-ink:#141414; --soft:#26231F; --accent:#B09C8A; --accent-ink:#141414; --taupe:#A8957F; --taupe-ink:#C4B2A0; --ok:#6FBF98; --warn:#F2A07C; color-scheme:dark;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 'DM Sans',system-ui,sans-serif;padding:0 16px 48px}
+h1,h2,h3{font-family:'Fraunces',system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(1.6rem,4vw,2.2rem)} h2{font-size:1.25rem;margin:32px 0 12px} h3{font-size:1.05rem}
+p{margin:0} a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto}
+.demo{background:var(--soft);color:var(--muted);font-size:.82rem;text-align:center;padding:8px 12px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.2rem 'Fraunces',system-ui,sans-serif;color:var(--brand);margin-right:auto}
+header .brand{margin-right:auto}
+button,.btn{font:600 .95rem 'DM Sans',system-ui,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;text-decoration:none}
+button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+button.link{border:0;padding:0;color:var(--brand);text-decoration:underline;text-align:left}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.auth{max-width:440px;margin:24px auto}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tabs button[aria-selected=true]{background:var(--soft);border-color:var(--brand)}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:.88rem;font-weight:600}
+input,select,textarea{font:400 1rem 'DM Sans',system-ui,sans-serif;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.msg{font-size:.9rem;font-weight:600;color:var(--warn)}
+.note{font-size:.85rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
+.stat b{display:block;font:400 1.7rem 'Fraunces',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.88rem}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.n,th.n{text-align:right}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.8rem;font-weight:600;background:var(--soft)}
+.tag.warn{color:var(--warn)} .tag.ok{color:var(--ok)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+tr.sub td{background:var(--bg);font-size:.88rem}
+tr.sub td:first-child{padding-left:40px}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+.fold{border:0;padding:0;font-weight:600;color:var(--fg);display:inline-flex;gap:8px;align-items:center}
+.fold::before{content:"▸";color:var(--accent);width:1em}
+.fold[aria-expanded=true]::before{content:"▾"}
+.neg{color:var(--warn)}
+.stat b span.neg{color:var(--warn);font-size:inherit}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* Tijdelijke huisstijl, 4 december 2026 */
+h1,h2,h3,.chain h3,.svc h3{font-family:'Fraunces',Georgia,serif; font-weight:400; letter-spacing:0}
+.eyebrow,.steps li::before,footer h3{font-family:'Syncopate',Arial,sans-serif; font-size:.66rem; font-weight:700; letter-spacing:.14em; color:var(--taupe-ink)}
+.logo,header .brand{display:flex; align-items:center; gap:14px; text-decoration:none; font-family:'Syncopate',Arial,sans-serif; font-weight:400; font-size:.92rem; letter-spacing:.26em; color:var(--fg)}
+.brandmark{height:50px; width:auto; flex:none}
+.btn,button,input,select,textarea{border-radius:2px}
+.svc,.card,.chain > div,.pcard,form,.who,.facade,.scroll{border-radius:3px}
+@media (max-width:520px){.logo,header .brand{font-size:.72rem; letter-spacing:.2em; gap:10px} .brandmark{height:42px}}
+
+/* Leesbaarheid */
+html{font-size:17px} body{font-size:1rem; -webkit-font-smoothing:antialiased}
+header .brand{font-size:1.05rem} .brandmark{height:62px}
+@media (max-width:520px){header .brand{font-size:.78rem} .brandmark{height:50px}}
+a{text-decoration:none; font-weight:600}
+</style>
+</head>
+<body>
+<div class="demo" id="banner"></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../../"><svg xmlns='http://www.w3.org/2000/svg' viewBox='54 9 92 116' class='brandmark' aria-hidden='true'><g transform='translate(0 8)'><rect x='86' y='2.8' width='28' height='2.4' fill='var(--fg)'/><rect x='88.5' y='7.2' width='23' height='1.6' fill='var(--fg)'/><polyline points='57.5,50 57.5,37.5 74,37.5 74,25 89.5,25 89.5,12.4 110.5,12.4 110.5,25 126,25 126,37.5 142.5,37.5 142.5,50' fill='none' stroke='var(--fg)' stroke-width='3.2'/></g><g transform='translate(100 88) scale(0.9) translate(-100 -75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/><g transform='rotate(180 100 75)'><path d='M90,36 L97,36 L97,93 Q97,99.5 101.5,101 L85.5,101 Q90,99.5 90,93 Z' fill='var(--taupe)'/><path d='M85.5,36 L90,36 L90,41 Q89,37.2 85.5,36 Z' fill='var(--taupe)'/><path d='M90,37 L110,37 A17.5,17.5 0 0 1 110,72 L97,72' fill='none' stroke='var(--taupe)' stroke-width='2.6'/></g></g></svg><span>PANDPARTNERS</span></a>
+    <span id="who" class="note"></span>
+    <button id="logout" hidden>Uitloggen</button>
+  </header>
+  <main id="app"></main>
+</div>
+<script>
+'use strict';
+/* Het huurdersdeel is een voorbeeld zonder server, dit is geen beveiliging. Eigenaren loggen in via de beveiligde dienst. */
+const DEMO = {
+  marbasgroep:   {naam:'Marbas Groep',    rol:'huurder',  code:'460fe9f13a42f217231c854de5380097e19ac19507ed26c71c555f08a846bcfb'}
+};
+const API = location.hostname==='localhost' ? 'http://localhost:8788' : 'https://pandpartners-portaal.ancient-snowflake-c853.workers.dev';
+const BANNER_DEMO = 'Voorbeeld met verzonnen cijfers. Er wordt niets verstuurd. Vul geen echte gegevens in.';
+const BANNER_ECHT = 'Eigenarenportaal. Vertrouwelijk, momentopname uit de boekhouding.';
+const MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november'];
+const N = MAANDEN.length; // 2026 tot en met november
+
+// Voorbeeldgegevens. huur = per maand excl. btw, open = aantal nog niet betaalde maanden, kosten = 2026 tot nu.
+const GEBOUWEN = [
+  {id:'g1', naam:'Argonweg 39', plaats:'Almere', vve:'VvE Argonweg (voorbeeld)',
+   keuringen:[['Brandblusmiddelen','maart 2027','ok'],['Elektrische installatie (NEN 3140)','mei 2027','ok'],['Dakinspectie','januari 2027','plan']],
+   objecten:[
+    {id:'o1',naam:'Kantoor begane grond',huurder:'Marbas Groep',m2:240,huur:2750,open:1,kosten:{Onderhoud:2100,Verzekering:640,'VvE-bijdrage':1320,Beheer:1210}},
+    {id:'o2',naam:'Werkplaats achter',huurder:'Voorbeeld Techniek',m2:310,huur:2150,open:0,kosten:{Onderhoud:980,Verzekering:710,'VvE-bijdrage':1490,Beheer:946}}]},
+  {id:'g2', naam:'Voorbeeldpark Noord', plaats:'Almere', vve:'VvE Voorbeeldpark (voorbeeld)',
+   keuringen:[['Brandmeldinstallatie','december 2026','plan'],['Brandblusmiddelen','april 2027','ok'],['Overheaddeuren','februari 2027','ok']],
+   objecten:[
+    {id:'o3',naam:'Unit A',huurder:'Bakker Logistiek (voorbeeld)',m2:300,huur:2400,open:2,kosten:{Onderhoud:3350,Verzekering:690,'VvE-bijdrage':1500,Beheer:1056}},
+    {id:'o4',naam:'Unit B',huurder:'Studio Linde (voorbeeld)',m2:180,huur:1550,open:0,kosten:{Onderhoud:450,Verzekering:420,'VvE-bijdrage':900,Beheer:682}},
+    {id:'o5',naam:'Unit C',huurder:null,m2:180,huur:0,open:0,kosten:{Onderhoud:620,Verzekering:420,'VvE-bijdrage':900,Beheer:0}}]},
+  {id:'g3', naam:'Voorbeeldhof', plaats:'Haarlem', vve:'VvE Voorbeeldhof (voorbeeld)',
+   keuringen:[['Liftkeuring','juni 2027','ok'],['Cv-installatie','december 2026','plan']],
+   objecten:[
+    {id:'o6',naam:'Appartement 1',huurder:'Familie De Vries (voorbeeld)',m2:78,huur:1180,open:0,kosten:{Onderhoud:390,Verzekering:180,'VvE-bijdrage':960,Beheer:649}},
+    {id:'o7',naam:'Appartement 2',huurder:'J. Jansen (voorbeeld)',m2:64,huur:1020,open:1,kosten:{Onderhoud:1240,Verzekering:160,'VvE-bijdrage':840,Beheer:561}}]}
+];
+
+const store = {
+  get(k,d){try{const v=localStorage.getItem('pp_'+k);return v?JSON.parse(v):d}catch(e){return mem[k]??d}},
+  set(k,v){mem[k]=v;try{localStorage.setItem('pp_'+k,JSON.stringify(v))}catch(e){}}
+};
+const mem = {};
+let user = null;
+
+const app = document.getElementById('app');
+const euro = v => new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(v);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum = a => a.reduce((x,y)=>x+y,0);
+const alle = () => GEBOUWEN.flatMap(g => g.objecten.map(o => ({...o, gebouw:g})));
+
+function cijfers(o){
+  const gefactureerd = o.huur*N, openstaand = o.huur*o.open, kosten = sum(Object.values(o.kosten));
+  return {gefactureerd, openstaand, ontvangen:gefactureerd-openstaand, kosten, resultaat:gefactureerd-kosten};
+}
+function totaal(lijst){
+  const t={gefactureerd:0,openstaand:0,ontvangen:0,kosten:0,resultaat:0};
+  lijst.forEach(o=>{const c=cijfers(o);for(const k in t)t[k]+=c[k]});
+  return t;
+}
+function facturen(o){
+  return MAANDEN.map((m,i)=>({maand:m,nr:'VB-'+o.id.toUpperCase()+'-'+String(i+1).padStart(2,'0'),bedrag:o.huur,open:i>=N-o.open})).filter(()=>o.huur).reverse();
+}
+const table = (kop, rijen, rechts=[]) => '<div class="scroll"><table><thead><tr>'+kop.map((k,i)=>`<th${rechts.includes(i)?' class="n"':''}>${k}</th>`).join('')+'</tr></thead><tbody>'+
+  (rijen.length?rijen.map(r=>'<tr>'+r.map((c,i)=>`<td${rechts.includes(i)?' class="n"':''}>${c}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${kop.length}">Nog niets</td></tr>`)+'</tbody></table></div>';
+const stats = items => '<div class="stats">'+items.map(([v,l])=>`<div class="card stat"><b>${v}</b><span>${l}</span></div>`).join('')+'</div>';
+const status = open => open?'<span class="tag warn">Open</span>':'<span class="tag ok">Betaald</span>';
+const keuring = g => table(['Keuring','Volgende keer','Status'], g.keuringen.map(k=>[k[0],k[1],k[2]==='ok'?'<span class="tag ok">In orde</span>':'<span class="tag warn">Wordt ingepland</span>']));
+const meldingen = () => store.get('meldingen',[{oid:'o1',datum:'18-11-2026',soort:'Verwarming of warm water',tekst:'Radiator in de kantine wordt niet warm',status:'Monteur ingepland'},{oid:'o3',datum:'24-11-2026',soort:'Lekkage of vocht',tekst:'Lekkage bij de overheaddeur',status:'In behandeling'}]);
+
+async function hash(u,p){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pp:'+u+':'+p));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const accounts = () => DEMO;
+
+function renderAuth(tab='in', melding=''){
+  document.getElementById('who').textContent=''; document.getElementById('logout').hidden=true; document.getElementById('banner').textContent='Mijn portaal van PandPartners.';
+  app.innerHTML = `<div class="auth card"><h1>Eigenarenportaal</h1><p class="note" style="margin-bottom:16px">Voor eigenaren met een inlog voor hun cijfers. Huurder of VvE-lid? <a href="../">Ga naar Mijn portaal</a>. Geen inloggegevens of iets niet duidelijk? Bel <a href="tel:+31362070042">036 207 0042</a>. Meteen iets melden kan <a href="../../melding/">via het formulier</a>.</p>
+    <form id="auth">
+      <label>Gebruikersnaam<input name="u" required autocomplete="username" autocapitalize="none"></label>
+      <label>Wachtwoord<input name="p" type="password" required autocomplete="current-password"></label>
+      <button class="primary" type="submit">Inloggen</button>
+      <p class="msg" role="status">${esc(melding)}</p>
+      <p class="note">Een account krijg je van ons. <a href="../../privacy/">Privacyverklaring</a></p>
+    </form></div>`;
+  app.querySelector('#auth').onsubmit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.target), u = f.get('u').trim().toLowerCase(), code = await hash(u, f.get('p'));
+    if(!accounts()[u]){
+      try{
+        const d = await api('/login', {username:u, password:f.get('p')});
+        return d.mustChange ? renderWachtwoord(d.token, d.naam) : laadEigenaar(d.token);
+      }catch(x){ return renderAuth('in', x.status ? x.message : 'De beveiligde dienst is niet bereikbaar.'); }
+    } else if(accounts()[u].code!==code) return renderAuth('in','Gebruikersnaam of wachtwoord klopt niet.');
+    try{sessionStorage.setItem('pp_user',u)}catch(x){}
+    login(u);
+  };
+}
+
+function login(u){
+  const a = accounts()[u]; if(!a) return renderAuth();
+  user = {...a, u};
+  document.getElementById('banner').textContent = BANNER_DEMO;
+  document.getElementById('who').textContent = user.naam+' · '+user.rol;
+  document.getElementById('logout').hidden = false;
+  render();
+}
+document.getElementById('logout').onclick = () => {try{sessionStorage.removeItem('pp_user')}catch(x){} sessie.set(null); user=null; renderAuth()};
+
+function render(){
+  renderHuurder();
+  window.scrollTo(0,0);
+}
+
+function renderHuurder(){
+  const mijn = alle().filter(o=>o.huurder===user.naam), o = mijn[0], c = totaal(mijn);
+  const ids = mijn.map(x=>x.id), m = meldingen().filter(x=>ids.includes(x.oid));
+  app.innerHTML = `<h1>${esc(o.gebouw.naam)}, ${esc(o.gebouw.plaats)}</h1><p class="note">${esc(o.naam)} · ${o.m2} m² · huur ${euro(o.huur)} per maand excl. btw</p>
+    ${stats([[euro(c.openstaand),'Openstaand'],[m.filter(x=>x.status!=='Opgelost').length,'Lopende meldingen'],['036 207 0042','Bij spoed bellen']])}
+    <div class="two">
+      <section><h2>Melding doen</h2><div class="card"><p>Meld iets via het meldformulier. Bij brand, gaslucht of gevaar bel je 112.</p><p><a href="../../melding/">Naar het meldformulier</a></p></div></section>
+      <section><h2>Jouw meldingen</h2>${table(['Datum','Onderwerp','Status'], m.map(x=>[x.datum,`${esc(x.soort)}<br><span class="note">${esc(x.tekst)}</span>`,`<span class="tag">${esc(x.status)}</span>`]))}</section>
+    </div>
+    <h2>Facturen 2026</h2>${table(['Maand','Factuur','Bedrag','Status'], facturen(o).map(f=>[f.maand,f.nr,euro(f.bedrag),status(f.open)]),[2])}
+    <h2>Veilig gebruiken: keuringen van het pand</h2>${keuring(o.gebouw)}`;
+}
+
+// ---------- Eigenaren: echte cijfers via de beveiligde dienst ----------
+async function api(pad, body, token){
+  const r = await fetch(API+pad, {method: body?'POST':'GET', headers: {...(body?{'Content-Type':'application/json'}:{}), ...(token?{Authorization:'Bearer '+token}:{})}, body: body?JSON.stringify(body):undefined});
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok) throw Object.assign(new Error(d.error||'Er ging iets mis.'), {status:r.status});
+  return d;
+}
+const sessie = {
+  get(){try{return sessionStorage.getItem('pp_token')}catch(e){return mem.token}},
+  set(t){mem.token=t;try{t?sessionStorage.setItem('pp_token',t):sessionStorage.removeItem('pp_token')}catch(e){}}
+};
+function kop(naam){
+  document.getElementById('banner').textContent = BANNER_ECHT;
+  document.getElementById('who').textContent = naam+' · eigenaar';
+  document.getElementById('logout').hidden = false;
+}
+function renderWachtwoord(token, naam, melding=''){
+  kop(naam);
+  app.innerHTML = `<div class="auth card"><h1>Kies je eigen wachtwoord</h1><p class="note">Het tijdelijke wachtwoord werkt maar even. Neem minimaal 10 tekens.</p>
+    <form id="pw" style="margin-top:16px"><label>Nieuw wachtwoord<input name="a" type="password" required minlength="10" autocomplete="new-password"></label>
+    <label>Nog een keer<input name="b" type="password" required minlength="10" autocomplete="new-password"></label>
+    <button class="primary" type="submit">Opslaan en doorgaan</button><p class="msg" role="status">${esc(melding)}</p></form></div>`;
+  app.querySelector('#pw').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    if(f.get('a')!==f.get('b')) return renderWachtwoord(token, naam, 'De twee wachtwoorden zijn niet gelijk.');
+    try{ const d = await api('/password', {newPassword:f.get('a')}, token); sessie.set(d.token); await laadEigenaar(d.token); }
+    catch(x){ renderWachtwoord(token, naam, x.message); }
+  };
+}
+async function laadEigenaar(token){
+  try{ const d = await api('/data', null, token); sessie.set(token); toonEigenaar(d); }
+  catch(x){ sessie.set(null); renderAuth('in', x.message); }
+}
+const geld = v => v<-0.004 ? `<span class="neg">${euro(v)}</span>` : euro(v);
+const opbr = x => x.huur+x.service+x.energie+x.overig;
+const datum = d => d.split('-').reverse().join('-');
+function toonEigenaar(d){
+  kop(d.bv);
+  const gs = d.gebouwen.map((g,i)=>{const k=sum(Object.values(g.kosten)); return {...g,i,o:opbr(g),k,r:opbr(g)-k,open:sum(g.units.map(u=>u.open)),verv:sum(g.units.map(u=>u.vervallen)),bet:sum(g.units.map(u=>u.betaald))}});
+  const tot = {o:sum(gs.map(g=>g.o)), k:sum(gs.map(g=>g.k)), open:sum(gs.map(g=>g.open)), verv:sum(gs.map(g=>g.verv)), bet:sum(gs.map(g=>g.bet))};
+  const bedrag = v => Math.abs(v)>0.004 ? euro(v) : '';
+  const rijen = gs.map(g=>{
+    const knop = (g.units.length||g.k) ? `<button class="fold" aria-expanded="false" data-fold="${g.i}">${esc(g.naam)}</button>` : esc(g.naam);
+    const units = g.units.map(u=>`<tr class="sub" data-sub="${g.i}" hidden><td>${esc(u.naam)}<br><span class="note">${esc(u.huurder||'')}${u.maandhuur?' · huur '+euro(u.maandhuur)+' p/m':''}</span></td><td class="n">${geld(opbr(u))}</td><td></td><td class="n">${bedrag(u.open)}</td><td class="n">${bedrag(u.vervallen)}</td><td class="n">${bedrag(u.betaald)}</td><td></td></tr>`).join('');
+    const kosten = Object.entries(g.kosten).map(([n,v])=>`<tr class="sub" data-sub="${g.i}" hidden><td>Kosten: ${esc(n)}</td><td></td><td class="n">${geld(v)}</td><td></td><td></td><td></td><td></td></tr>`).join('');
+    return `<tr><td>${knop}</td><td class="n">${geld(g.o)}</td><td class="n">${geld(g.k)}</td><td class="n">${bedrag(g.open)}</td><td class="n${g.verv>0.004?' neg':''}">${bedrag(g.verv)}</td><td class="n">${bedrag(g.bet)}</td><td class="n">${geld(g.r)}</td></tr>${units}${kosten}`;
+  }).join('');
+  app.innerHTML = `<h1>${esc(d.bv)}</h1><p class="note">Stand ${datum(d.stand)}. Opbrengsten en kosten 2026 tot en met deze maand, exclusief btw, zoals geboekt.</p>
+    ${stats([[geld(tot.o-tot.k),'Resultaat'],[euro(tot.o),'Opbrengsten'],[euro(tot.k),'Kosten'],[euro(tot.open),'Openstaand incl. btw'],[euro(tot.verv),'Waarvan vervallen']])}
+    <h2>Resultaat per gebouw</h2><p class="note" style="margin-bottom:10px">Klik op een gebouw om de units en de kosten te zien. Openstaand, vervallen en betaald zijn incl. btw; vervallen is het deel van openstaand waarvan de betaaltermijn voorbij is. Kosten worden per gebouw geboekt, niet per unit.</p>
+    <div class="scroll"><table><thead><tr><th>Gebouw en units</th><th class="n">Opbrengsten</th><th class="n">Kosten</th><th class="n">Openstaand</th><th class="n">Vervallen</th><th class="n">Betaald</th><th class="n">Resultaat</th></tr></thead>
+    <tbody>${rijen}<tr class="tot"><td>Totaal</td><td class="n">${geld(tot.o)}</td><td class="n">${geld(tot.k)}</td><td class="n">${euro(tot.open)}</td><td class="n">${euro(tot.verv)}</td><td class="n">${euro(tot.bet)}</td><td class="n">${geld(tot.o-tot.k)}</td></tr></tbody></table></div>`;
+  app.querySelectorAll('[data-fold]').forEach(b=>b.onclick=()=>{
+    const aan = b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded', aan);
+    app.querySelectorAll(`[data-sub="${b.dataset.fold}"]`).forEach(r=>r.hidden=!aan);
+  });
+}
+
+if(location.hash==='#melding') location.replace('../../melding/');
+let start = null; try{start=sessionStorage.getItem('pp_user')}catch(x){}
+sessie.get() ? laadEigenaar(sessie.get()) : start ? login(start) : renderAuth();
+</script>
+</body>
+</html>
