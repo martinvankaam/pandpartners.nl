@@ -358,3 +358,4 @@ section:not(.band) .pk{background:var(--surface)}
 .rij:hover b{color:var(--taupe-ink)}.rij span{color:var(--muted); font-size:.9rem; grid-column:1}.rij strong{grid-column:2; grid-row:1 / span 2; text-align:right}.rij strong::after{content:" \2192"; color:var(--taupe)}
 .pand.zonder{grid-template-columns:minmax(0,1fr)}
 @media (max-width:860px){.pand{grid-template-columns:minmax(0,1fr)} .pand > img{height:220px; min-height:0} .pand .in{padding:22px} .portaal .tegels{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.nav ul{gap:2px 0; justify-content:space-between} .nav ul a{font-size:.76rem}}
